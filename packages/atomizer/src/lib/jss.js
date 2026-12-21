@@ -118,7 +118,7 @@ JSS.extractedToStylesheet = function (extracted /*:Extracted*/) /*:Stylesheet*/ 
 // transforms jss to css
 JSS.jssToCss = function (jss /*:Jss*/, options /*:Options*/) {
     let css = [];
-    let extracted /*:Extracted*/;
+    let extracted /*:Extracted*/ = undefined;
     const tab =
         (options && options.tabWidth && utils.repeatString(' ', parseInt(options.tabWidth, 10))) ||
         utils.repeatString(' ', 2);

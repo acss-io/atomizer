@@ -274,15 +274,15 @@ Defined values are enumerated in Atomizer&#39;s ruleset, so there is no need to 
 
 **Defined values that are not present in Emmet** are named according to the rules below:
 
--   Value should be abbreviated with the first letter of the value.
--   If two values share the same initial letter, then the next value in alphabetical order is [abbreviated](http://en.wikipedia.org/wiki/Abbreviation) in [contracted](http://en.wikipedia.org/wiki/Contraction_%28grammar%29) form.
--   If **one value** is composed of two or more words (e.g., `inline-block`), then the first letter of each word should be used with no separator between them (e.g., `inline-block` becomes `ib,` `space-between` becomes `sb`).
--   The following values are special exceptions as they are available almost globally:
-    -   `inh` = `inherit`
-    -   `ini` = `initial`
-    -   `rv` = `revert`
-    -   `rvl` = `revert-layer`
-    -   `un` = `unset`
+- Value should be abbreviated with the first letter of the value.
+- If two values share the same initial letter, then the next value in alphabetical order is [abbreviated](http://en.wikipedia.org/wiki/Abbreviation) in [contracted](http://en.wikipedia.org/wiki/Contraction_%28grammar%29) form.
+- If **one value** is composed of two or more words (e.g., `inline-block`), then the first letter of each word should be used with no separator between them (e.g., `inline-block` becomes `ib,` `space-between` becomes `sb`).
+- The following values are special exceptions as they are available almost globally:
+    - `inh` = `inherit`
+    - `ini` = `initial`
+    - `rv` = `revert`
+    - `rvl` = `revert-layer`
+    - `un` = `unset`
 
 #### Literal values
 

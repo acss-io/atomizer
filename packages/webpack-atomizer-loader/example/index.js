@@ -1,6 +1,6 @@
 // eslint-disable-next-line no-unused-vars
 const React = require('react');
-const ReactDOM = require('react-dom');
+const { createRoot } = require('react-dom/client');
 const Application = require('./Application');
 
-ReactDOM.render(<Application />, document.querySelector('#main'));
+createRoot(document.querySelector('#main')).render(<Application />);

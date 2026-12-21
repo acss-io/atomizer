@@ -201,7 +201,7 @@ An example of the former could be headings (unless they are &quot;components&quo
     <div>
         <p class="Mt(0)">
         Despite the <a href="http://dev.w3.org/html5/spec/global-attributes.html#classes">HTML5 specification section on classes</a> repeating the assumed “best practice” that…</p>
-        
+
         <blockquote>
             <div>
                 …authors are encouraged to use [class attribute] values that describe the nature of the content, rather than values that describe the desired presentation of the content.
@@ -210,6 +210,7 @@ An example of the former could be headings (unless they are &quot;components&quo
         …there is no inherent reason to do this. In fact, it’s often a hindrance when working on large websites or applications.
     <small><a href="http://nicolasgallagher.com/about-html-semantics-front-end-architecture/">About HTML semantics and front-end architecture</a></small>
     </div>
+
 </blockquote>
 
 The sole purpose of classes is to provide hooks for styling and behavior. They are not exposed to end users, nor parsed by screen-readers or search engines [[3]](#footnote).

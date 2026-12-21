@@ -3,16 +3,27 @@ const { expect } = require('chai');
 const path = require('path');
 const stealthyRequire = require('stealthy-require');
 
+// Runs assertions inside a loader callback, so a failure is reported to mocha
+// instead of surfacing as a timeout.
+const verify = (done, assertions) => () => {
+    try {
+        assertions();
+        done();
+    } catch (err) {
+        done(err);
+    }
+};
+
 describe('atomic loader', () => {
     it('can generate correct css', (done) => {
         const atomicLoader = stealthyRequire(require.cache, () => require('../dist/atomicLoader'));
         this.getOptions = () => {};
-        this.async = () => () => {
-            const cssReg = new RegExp(/\.Bgc\\\(yellow\\\)/);
-            const cssFile = fs.readFileSync('./build/css/atomic.css');
-            expect(cssReg.test(cssFile)).to.equal(true);
-            done();
-        };
+        this.async = () =>
+            verify(done, () => {
+                const cssReg = new RegExp(/\.Bgc\\\(yellow\\\)/);
+                const cssFile = fs.readFileSync('./build/css/atomic.css');
+                expect(cssReg.test(cssFile)).to.equal(true);
+            });
         atomicLoader.call(this, '<div class="Bgc(yellow)"></div>');
     });
     it('keeps already-generated css', (done) => {
@@ -21,10 +32,11 @@ describe('atomic loader', () => {
         this.getOptions = () => {};
         this.async = () => () => {
             if (iteration >= 1) {
-                const cssReg = new RegExp(/\.Bgc\\\(yellow\\\)/);
-                const cssFile = fs.readFileSync('./build/css/atomic.css');
-                expect(cssReg.test(cssFile)).to.equal(true);
-                done();
+                verify(done, () => {
+                    const cssReg = new RegExp(/\.Bgc\\\(yellow\\\)/);
+                    const cssFile = fs.readFileSync('./build/css/atomic.css');
+                    expect(cssReg.test(cssFile)).to.equal(true);
+                })();
             }
             iteration += 1;
         };
@@ -33,12 +45,12 @@ describe('atomic loader', () => {
     });
     it('rules path', (done) => {
         const atomicLoader = stealthyRequire(require.cache, () => require('../dist/atomicLoader'));
-        this.async = () => () => {
-            const cssReg = new RegExp(/\.Foo/);
-            const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
-            expect(cssReg.test(cssFile)).to.equal(true);
-            done();
-        };
+        this.async = () =>
+            verify(done, () => {
+                const cssReg = new RegExp(/\.Foo/);
+                const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
+                expect(cssReg.test(cssFile)).to.equal(true);
+            });
         const query = {
             configPath: path.resolve(__dirname, 'fixtures', 'rules-path.config.js'),
         };
@@ -48,12 +60,12 @@ describe('atomic loader', () => {
     });
     it('rules object', (done) => {
         const atomicLoader = stealthyRequire(require.cache, () => require('../dist/atomicLoader'));
-        this.async = () => () => {
-            const cssReg = new RegExp(/\.Foo/);
-            const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
-            expect(cssReg.test(cssFile)).to.equal(true);
-            done();
-        };
+        this.async = () =>
+            verify(done, () => {
+                const cssReg = new RegExp(/\.Foo/);
+                const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
+                expect(cssReg.test(cssFile)).to.equal(true);
+            });
         const query = {
             configPath: path.resolve(__dirname, 'fixtures', 'rules-object.config.js'),
         };
@@ -63,13 +75,13 @@ describe('atomic loader', () => {
     });
     it('config path', (done) => {
         const atomicLoader = stealthyRequire(require.cache, () => require('../dist/atomicLoader'));
-        this.async = () => () => {
-            const cssReg = new RegExp(/\.Bgc\\\(foo\\\)/);
-            const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
-            console.log(cssFile);
-            expect(cssReg.test(cssFile)).to.equal(true);
-            done();
-        };
+        this.async = () =>
+            verify(done, () => {
+                const cssReg = new RegExp(/\.Bgc\\\(foo\\\)/);
+                const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
+                console.log(cssFile);
+                expect(cssReg.test(cssFile)).to.equal(true);
+            });
         const query = {
             configPath: path.resolve(__dirname, 'fixtures', 'simple.config.js'),
         };
@@ -80,12 +92,12 @@ describe('atomic loader', () => {
 
     it('multiple config paths', (done) => {
         const atomicLoader = stealthyRequire(require.cache, () => require('../dist/atomicLoader'));
-        this.async = () => () => {
-            const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
-            expect(/\.Bgc\\\(foo\\\)/.test(cssFile)).to.equal(false);
-            expect(/\.C\\\(bar\\\)/.test(cssFile)).to.equal(true);
-            done();
-        };
+        this.async = () =>
+            verify(done, () => {
+                const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
+                expect(/\.Bgc\\\(foo\\\)/.test(cssFile)).to.equal(false);
+                expect(/\.C\\\(bar\\\)/.test(cssFile)).to.equal(true);
+            });
         const query = {
             configPath: [
                 path.resolve(__dirname, 'fixtures', 'simple.config.js'),
@@ -99,11 +111,11 @@ describe('atomic loader', () => {
 
     it('config', (done) => {
         const atomicLoader = stealthyRequire(require.cache, () => require('../dist/atomicLoader'));
-        this.async = () => () => {
-            const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
-            expect(/\.Bgc\\\(foo\\\)/.test(cssFile)).to.equal(true);
-            done();
-        };
+        this.async = () =>
+            verify(done, () => {
+                const cssFile = fs.readFileSync('./build/css/atomic.css', 'utf8');
+                expect(/\.Bgc\\\(foo\\\)/.test(cssFile)).to.equal(true);
+            });
         const query = {
             config: {
                 configs: {
