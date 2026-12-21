@@ -1,6 +1,6 @@
 {
     "name": "atomizer-plugins",
-    "version": "1.2.1",
+    "version": "2.0.0",
     "description": "Atomizer plugins for esbuild, Rollup, Vite and Webpack",
     "keywords": [
         "atomizer",
@@ -50,7 +50,7 @@
         "test": "node --experimental-vm-modules ../../node_modules/.bin/jest -c ../../jest.config.js examples/"
     },
     "dependencies": {
-        "atomizer": "^3.18.2",
+        "atomizer": "^3.31.0",
         "fs-extra": "^11.2.0",
         "lodash-es": "^4.17.21",
         "unplugin": "^3.8.0"

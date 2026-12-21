@@ -1,7 +1,7 @@
 {
     "name": "grunt-atomizer",
     "description": "Grunt task for Atomizer",
-    "version": "3.4.0",
+    "version": "3.4.1",
     "main": "index.js",
     "contributors": [
         {
@@ -32,7 +32,7 @@
         "test": "grunt test"
     },
     "dependencies": {
-        "atomizer": "^3.0.0",
+        "atomizer": "^3.31.0",
         "lodash": "^4.18.1"
     },
     "peerDependencies": {
