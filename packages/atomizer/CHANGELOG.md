@@ -1,5 +1,24 @@
 # atomizer
 
+## 3.31.0
+
+### Minor Changes
+
+- 33f932a: feat(atomizer): build options in the config file, `--banner` and `--config-outfile`
+
+    - `banner`, `bumpMQ`, `helpersNamespace`, `namespace`, `rtl`, `rules` and `verbose` can now be set in the config file; a command line value still wins (#494).
+    - New `--banner [text]` option adds a comment to the top of the generated CSS (#118).
+    - New `--config-outfile [file]` option writes the final config, with every class name found, as JSON or a `.js` module (#65).
+
+- ea3b338: Upgrade minimatch to 11. atomizer now requires Node 20 or 22+ (`engines.node` was a stale `>=10`). The `--exclude` patterns match the same files as before.
+
+### Patch Changes
+
+- 17a9d12: chore(deps): bump glob from 10.x to ^14.0.6
+- 33f932a: fix: keep `:left`, `:right` and `:first` selectors (for example `Mend(0):l`) out of combined rules, so they no longer break other classes that share the same declaration (#580). Combining selectors is also much faster on large stylesheets (#234); the generated CSS is otherwise unchanged.
+- 948ae5c: chore(deps): update lodash to ^4.18.1 (atomizer, grunt-atomizer), minimatch to ^10.2.6 (atomizer), and cssnano to ^7.1.9 (webpack-atomizer-loader)
+- 33f932a: feat: add TypeScript types for `atomizer/src/lib/utils`, including `mergeConfigs` (#1053).
+
 ## 3.30.0
 
 ### Minor Changes
