@@ -1,6 +1,8 @@
 import Atomizer from 'atomizer';
 import { createUnplugin } from 'unplugin';
 import type { Options } from './types';
+import type { EmittedAsset } from 'rollup';
+import type { ViteDevServer } from 'vite';
 import { outputFile } from 'fs-extra';
 import { debounce } from 'lodash-es';
 
@@ -36,6 +38,21 @@ export const unplugin = createUnplugin<Options>((options) => {
     let lastComputedCss = null;
     const isDev = process.env.NODE_ENV === 'development';
 
+    // With the `asset` option, Vite and Rollup emit the css with the bundle
+    // instead of writing `outfile`, and Vite's dev server serves it.
+    const asset = options.asset ? options.asset.replace(/^\/+/, '') : '';
+    let emitsAsset = false;
+    let devServer: ViteDevServer | null = null;
+    let base = '/';
+    let servedCss: string | null = null;
+
+    // The css for the classes found so far
+    function getCss(): string {
+        const classes = Array.from(lookup.values()).flat();
+        const config = atomizer.getConfig(classes, options.config);
+        return atomizer.getCss(config, options.cssOptions);
+    }
+
     // Writes are chained so they land in order, and so callers can wait for
     // the file to be on disk: a later write never starts before an earlier
     // one finishes.
@@ -45,9 +62,7 @@ export const unplugin = createUnplugin<Options>((options) => {
     // holds that css. Unless `force` is set, a write is skipped when the css
     // is unchanged, and the promise waits for the write that produced it.
     function write(force = false): Promise<void> {
-        const classes = Array.from(lookup.values()).flat();
-        const config = atomizer.getConfig(classes, options.config);
-        const css = atomizer.getCss(config, options.cssOptions);
+        const css = getCss();
 
         if (force || lastComputedCss !== css) {
             lastComputedCss = css;
@@ -65,6 +80,37 @@ export const unplugin = createUnplugin<Options>((options) => {
         1000,
         { leading: true }
     );
+
+    // Tells the Vite client to reload the served css, if it changed. The
+    // client swaps the <link> for the new css, without reloading the page.
+    const updateDevServer = debounce(() => {
+        const css = getCss();
+        if (!devServer || css === servedCss) {
+            return;
+        }
+        servedCss = css;
+        const path = `/${asset}`;
+        devServer.ws.send({
+            type: 'update',
+            updates: [{ type: 'css-update', path, acceptedPath: path, timestamp: Date.now() }],
+        });
+    }, 50);
+
+    // Called when the classes found change. `always` writes the file even
+    // outside development, as entry html has always done.
+    function classesChanged(always = false) {
+        if (devServer) {
+            updateDevServer();
+        } else if (!emitsAsset && (always || isDev)) {
+            writeToFile();
+        }
+    }
+
+    // Emits the css as an asset of the bundle, once every module has been
+    // transformed (Vite and Rollup with `asset`)
+    function generateBundle(this: { emitFile: (file: EmittedAsset) => string }) {
+        this.emitFile({ type: 'asset', fileName: asset, source: getCss() });
+    }
 
     return {
         name: 'unplugin-atomizer',
@@ -86,11 +132,9 @@ export const unplugin = createUnplugin<Options>((options) => {
             // Find atomic classes and add them to our cache
             lookup.set(id, atomizer.findClassNames(code));
 
-            // only execute in dev mode to avoid writing to disk for production builds
-            // writeBundle will handle production builds
-            if (isDev) {
-                writeToFile();
-            }
+            // only write in dev mode to avoid writing to disk for production builds
+            // writeBundle (or generateBundle, with `asset`) handles production builds
+            classesChanged();
 
             return null;
         },
@@ -98,7 +142,7 @@ export const unplugin = createUnplugin<Options>((options) => {
         /* Vite only hook to parse entry point files */
         transformIndexHtml(html) {
             lookup.set('html-entry-point', atomizer.findClassNames(html));
-            writeToFile();
+            classesChanged(true);
             return html;
         },
 
@@ -113,6 +157,60 @@ export const unplugin = createUnplugin<Options>((options) => {
             writeToFile.cancel();
             return write(true);
         },
+
+        rollup: asset
+            ? {
+                  buildStart() {
+                      emitsAsset = true;
+                  },
+                  generateBundle,
+                  // the css is part of the bundle, so there is no file to write
+                  writeBundle() {},
+              }
+            : undefined,
+
+        vite: asset
+            ? {
+                  configResolved(config) {
+                      emitsAsset = true;
+                      base = config.base;
+                  },
+                  configureServer(server) {
+                      devServer = server;
+                      server.middlewares.use((req, res, next) => {
+                          if (req.url?.split('?')[0] !== `${base}${asset}`) {
+                              return next();
+                          }
+                          servedCss = getCss();
+                          res.setHeader('Content-Type', 'text/css');
+                          res.setHeader('Cache-Control', 'no-cache');
+                          res.end(servedCss);
+                      });
+                  },
+                  transformIndexHtml: {
+                      // Runs before Vite processes the html, so the classes are
+                      // known before generateBundle. vite-ignore keeps Vite from
+                      // resolving the link: the css is emitted later.
+                      order: 'pre',
+                      handler(html) {
+                          lookup.set('html-entry-point', atomizer.findClassNames(html));
+                          classesChanged(true);
+                          return {
+                              html,
+                              tags: [
+                                  {
+                                      tag: 'link',
+                                      attrs: { rel: 'stylesheet', href: `${base}${asset}`, 'vite-ignore': true },
+                                      injectTo: 'head',
+                                  },
+                              ],
+                          };
+                      },
+                  },
+                  generateBundle,
+                  writeBundle() {},
+              }
+            : undefined,
     };
 });
 

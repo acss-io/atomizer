@@ -84,3 +84,25 @@ export default {
     plugins: [atomizer],
 };
 ```
+
+## Emitting the CSS as a build asset (Vite and Rollup)
+
+By default, the plugins write the CSS to `outfile`, relative to the current directory. Vite and Rollup can instead emit it with the rest of the build: set `asset` to a file name relative to the build's output directory.
+
+```js
+// vite.config.mjs
+import { defineConfig } from 'vite';
+import { vite } from 'atomizer-plugins';
+import atomizerConfig from './atomizer.config.mjs';
+
+export default defineConfig({
+    plugins: [vite({ config: atomizerConfig, asset: 'atomizer.css' })],
+});
+```
+
+- The CSS is emitted once every module has been transformed, so it holds every class the build found, and `outfile` is not written.
+- Vite adds `<link rel="stylesheet" href="/atomizer.css">` (under your `base`) to `index.html`, so don't add one yourself. Apps without an `index.html`, such as server-rendered ones, link the file themselves.
+- In development, Vite's dev server serves the CSS at the same path and updates the stylesheet in place when new classes appear.
+- With Rollup, link the file from your HTML; it lands next to your bundle in `output.dir`.
+
+esbuild and webpack ignore `asset` and write `outfile`.
