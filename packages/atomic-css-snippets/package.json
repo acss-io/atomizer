@@ -12,7 +12,7 @@
     "repository": {
         "directory": "packages/atomic-css-snippets",
         "type": "git",
-        "url": "git://github.com/acss-io/atomizer.git"
+        "url": "git+https://github.com/acss-io/atomizer.git"
     },
     "scripts": {
         "build": "node scripts/generate-snippets.js > snippets.json",
