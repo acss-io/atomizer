@@ -5,8 +5,6 @@ section: repl
 title: Hello world - REPL
 ---
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.7/codemirror.min.css">
-
 <div class="Bgc(#383838)">
     <div class="D(f) Ai(c) Jc(sb) Mx(a)--sm Maw(1280px)--sm W(90%)--sm W(a)--sm Pstart(10px) Pstart(0)--lg">
         <h1 class="D(n)--xs M(0) Mb(-3px) Lh(0) Fz(16px) C(#eee)">Hello world</h1>
