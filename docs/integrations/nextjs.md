@@ -7,10 +7,10 @@ title: Next.js
 
 ## Create a new project
 
-If you do not have a project setup already, you can create a new one using the [Create Next App](https://nextjs.org/docs/api-reference/create-next-app) CLI.
+If you do not have a project setup already, you can create a new one using the [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app) CLI.
 
 ```shell
-npx create-next-app my-app
+npx create-next-app@latest my-app
 cd my-app
 ```
 
@@ -29,63 +29,66 @@ Create an `./atomizer.config.js` config file so that Atomizer can parse your JS 
 ```js
 module.exports = {
     content: [
-        './components/**/*.{js,ts,jsx,tsx}',
-        './pages/**/*.{js,ts,jsx,tsx}',
+        './app/**/*.{js,ts,jsx,tsx,mdx}',
+        './components/**/*.{js,ts,jsx,tsx,mdx}',
 
         // Or if using `src` directory:
-        './src/**/*.{js,ts,jsx,tsx}'
+        './src/**/*.{js,ts,jsx,tsx,mdx}',
     ],
 }
 ```
 
-## Create the postcss config file
+## Add the PostCSS plugin
 
-In order to add the PostCSS plugin, you must create a `postcss.config.js` file at your project root. Be sure to follow the [Customizing Plugins](https://nextjs.org/docs/advanced-features/customizing-postcss-config#customizing-plugins) guide from Next.js as it requires additional steps to add non-Next.js plugins.
-
-After following their guide, you will add the Atomizer PostCSS plugin like so.
+Next.js runs [PostCSS](https://nextjs.org/docs/app/getting-started/css) on your CSS files. New projects that build with Turbopack, the default, have no PostCSS config, so create a `./postcss.config.mjs` file at your project root.
 
 ```js
-module.exports = {
-    plugins: [
-        // mandatory next.js plugins ...
-        'postcss-atomizer',
-    ],
-}
+const config = {
+    plugins: {
+        'postcss-atomizer': {},
+    },
+};
+
+export default config;
 ```
 
-<p class="noteBox info">Plugin options are available in the <a href="https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer">postcss-atomizer</a> README.</p>
+If your project already has a `postcss.config.mjs` file, for example one with `@tailwindcss/postcss` when you build with webpack or Rspack, add `'postcss-atomizer': {}` to its `plugins` instead.
 
-## Create the atomizer css file
+<p class="noteBox info">A custom PostCSS config replaces the default PostCSS setup of Next.js, as described in its <a href="https://nextjs.org/docs/pages/guides/post-css#customizing-plugins">Customizing Plugins</a> guide. Plugin options are available in the <a href="https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer">postcss-atomizer</a> README.</p>
+
+## Create the Atomizer CSS file
+
+Create an `atomizer.css` file next to your root layout, in `./src/app/` (or `./app/` without a `src` directory). The plugin replaces the `@atomizer` rule with the generated CSS.
 
 ```css
-/* atomizer.css */
 @atomizer;
 ```
 
 ## Reference the atomizer.css from your Layout
 
-Update the `./src/app/layout.js` to use the Atomizer css
+Update the root layout, `./src/app/layout.tsx`, to import the Atomizer CSS.
 
 ```js
+import './globals.css';
 import './atomizer.css';
 // ...
 ```
 
 ## Begin using Atomizer
 
-Update the `./src/app/page.js` file to start adding Atomizer classes to your code base.
+Update the `./src/app/page.tsx` file to start adding Atomizer classes to your code base.
 
 ```js
 export default function Home() {
     return (
         <h1 className="Fw(b) Fz(2rem)">Welcome!</h1>
-    )
+    );
 }
 ```
 
 ## Start your build process
 
-Run your build setup as configured in your project's `package.json`.
+Run your build setup as configured in your project's `./package.json`.
 
 ```shell
 npm run dev

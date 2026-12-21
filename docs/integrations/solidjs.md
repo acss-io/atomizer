@@ -7,25 +7,25 @@ title: SolidJS
 
 ## Create a new project
 
-If you do not have a project setup already, you can create a new one using the SolidJS [Getting Started](https://www.solidjs.com/guides/getting-started) guide.
+If you do not have a project setup already, you can create a new one using the SolidJS [Quick start](https://docs.solidjs.com/getting-started/quick-start/) guide.
 
 ```shell
-npx degit solidjs/templates/js my-app
+npm create solid@latest my-app
 cd my-app
 npm install
 ```
 
-## Install the plugin
+## Install the PostCSS plugin
 
-SolidJS uses vite to build the application. You can use our [vite](https://vitejs.dev/) plugin as part of the [`atomizer-plugins`](https://github.com/acss-io/atomizer/tree/main/packages/atomizer-plugins) package to setup Atomizer. First you must install the dependency.
+SolidJS builds with Vite, which runs [PostCSS](https://vite.dev/guide/features#postcss) on your CSS files, so install the [`postcss-atomizer`](https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer) plugin.
 
 ```shell
-npm i atomizer-plugins -D
+npm i postcss-atomizer -D
 ```
 
 ## Create your Atomizer config
 
-Create an `./atomizer.config.js` config file so that SolidJS can parse your project files.
+Create an `./atomizer.config.cjs` config file so that Atomizer can parse your project files.
 
 ```js
 module.exports = {
@@ -35,32 +35,36 @@ module.exports = {
 }
 ```
 
-## Update the vite config
+<p class="noteBox info">New SolidJS projects set <code>"type": "module"</code> in their <code>package.json</code>, so the Atomizer config uses the <code>.cjs</code> extension to stay a CommonJS file.</p>
 
-Update the `./vite.config.js` config file and add the Atomizer plugin.
+## Create the PostCSS config
+
+Create the `./postcss.config.js` file to add the Atomizer plugin.
 
 ```js
-// ...
-import { vite } from 'atomizer-plugins';
-import atomizerConfig from './atomizer.config.js';
+import atomizer from 'postcss-atomizer';
 
-const atomizerPlugin = vite({
-    config: atomizerConfig,
-    outfile: 'atomizer.css',
-});
-
-export default defineConfig({
-    plugins: [atomizerPlugin, solidPlugin()],
-    // ...
-});
+export default {
+    plugins: [
+        atomizer({
+            config: './atomizer.config.cjs',
+        }),
+    ],
+};
 ```
 
-## Add the Atomizer CSS
+## Create the Atomizer CSS file
 
-Add the generated `./dist/atomizer.css` file to your `./src/index.jsx` file:
+Create an `./src/atomizer.css` file. The plugin replaces the `@atomizer` rule with the generated CSS.
+
+```css
+@atomizer;
+```
+
+Then import it in your `./src/index.jsx` file.
 
 ```js
-import '../dist/atomizer.css';
+import './atomizer.css';
 // ...
 ```
 
@@ -69,18 +73,17 @@ import '../dist/atomizer.css';
 Run your build setup as configured in your project's `./package.json`.
 
 ```shell
-npm run build
 npm run dev
 ```
 
 ## Begin using Atomizer
 
-Start adding Atomizer classes to your code base; `./src/App.js` for example.
+Start adding Atomizer classes to your code base; `./src/App.jsx` for example.
 
 ```js
 export default function App() {
     return (
-        <h1 className="Fw(b) Fz(2rem)">Welcome!</h1>
-    )
+        <h1 class="Fw(b) Fz(2rem)">Welcome!</h1>
+    );
 }
 ```
