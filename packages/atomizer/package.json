@@ -29,7 +29,7 @@
         "test": "jest tests/"
     },
     "bin": {
-        "atomizer": "./bin/atomizer"
+        "atomizer": "bin/atomizer"
     },
     "engines": {
         "node": "20 || >=22"
@@ -47,7 +47,7 @@
     "repository": {
         "directory": "packages/atomizer",
         "type": "git",
-        "url": "git://github.com/acss-io/atomizer.git"
+        "url": "git+https://github.com/acss-io/atomizer.git"
     },
     "keywords": [
         "atomic",
