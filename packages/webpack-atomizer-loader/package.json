@@ -27,9 +27,9 @@
         "postcss": "^8.4.32"
     },
     "repository": {
-        "directory": "webpack-atomizer-loader",
+        "directory": "packages/webpack-atomizer-loader",
         "type": "git",
-        "url": "git://github.com/acss-io/atomizer.git"
+        "url": "git+https://github.com/acss-io/atomizer.git"
     },
     "files": [
         "dist",

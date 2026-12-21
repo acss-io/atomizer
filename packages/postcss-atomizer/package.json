@@ -12,7 +12,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git://github.com/acss-io/atomizer.git",
+        "url": "git+https://github.com/acss-io/atomizer.git",
         "directory": "packages/postcss-atomizer"
     },
     "license": "BSD-3-Clause",

@@ -18,9 +18,9 @@
         }
     ],
     "repository": {
-        "directory": "grunt-atomizer",
+        "directory": "packages/grunt-atomizer",
         "type": "git",
-        "url": "git://github.com/acss-io/atomizer.git"
+        "url": "git+https://github.com/acss-io/atomizer.git"
     },
     "files": [
         "tasks",
