@@ -4,20 +4,28 @@ import type { Options } from './types';
 import { outputFile } from 'fs-extra';
 import { debounce } from 'lodash-es';
 
-// Binary and non-text file extensions to skip (#609)
-const BINARY_EXTENSIONS = [
-    '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.bmp', '.tiff', '.tif',
-    '.svg', '.woff', '.woff2', '.ttf', '.otf', '.eot',
-    '.mp3', '.mp4', '.wav', '.ogg', '.webm', '.avi', '.mov',
-    '.pdf', '.zip', '.tar', '.gz', '.rar', '.7z',
-    '.exe', '.dll', '.so', '.dylib',
-    '.map', '.lock'
-];
+// Files that never contain Atomizer classes and must not pass through the
+// transform pipeline. Binary assets are the important case: with webpack,
+// unplugin's transform runs as a text loader, so a binary file would be
+// decoded as text and emitted corrupted (#609). SVG is text and may contain
+// classes, so it is not listed.
+const SKIPPED_EXTENSIONS = new Set(
+    [
+        'png jpg jpeg gif webp avif ico bmp tiff tif', // images
+        'woff woff2 ttf otf eot', // fonts
+        'mp3 mp4 wav ogg webm avi mov', // audio and video
+        'pdf zip tar gz rar 7z', // documents and archives
+        'exe dll so dylib wasm', // binaries
+        'map lock', // source maps and lockfiles
+    ].flatMap((group) => group.split(' ').map((ext) => `.${ext}`))
+);
 
-// Check if file is binary based on extension
-function isBinaryFile(id: string): boolean {
-    const ext = id.substring(id.lastIndexOf('.')).toLowerCase();
-    return BINARY_EXTENSIONS.includes(ext);
+// Returns true for files the plugin should not process, ignoring any query
+// string a bundler appends to the module id (e.g. "logo.png?url").
+function isSkippedFile(id: string): boolean {
+    const path = id.split('?')[0];
+    const dot = path.lastIndexOf('.');
+    return dot !== -1 && SKIPPED_EXTENSIONS.has(path.slice(dot).toLowerCase());
 }
 
 export const unplugin = createUnplugin<Options>((options) => {
@@ -52,15 +60,17 @@ export const unplugin = createUnplugin<Options>((options) => {
     return {
         name: 'unplugin-atomizer',
 
+        /* Keep binary assets out of the transform pipeline entirely (#609).
+           Returning early from transform is too late for webpack: the file
+           has already been read as text by then. */
+        transformInclude(id) {
+            return !isSkippedFile(id);
+        },
+
         /* Extract atomic css classes from each file that has changed */
         transform(code, id) {
             // Skip css files as atomizer classes do not exist there
             if (id.includes('.css') || id.includes('.scss')) {
-                return null;
-            }
-
-            // Skip binary files to prevent corruption (#609)
-            if (isBinaryFile(id)) {
                 return null;
             }
 
