@@ -42,10 +42,10 @@ To play around with atomizer, test new rules or enhance existing ones, you can u
 
 The directory structure is as follows:
 
--   `css/` - A `base.css` for some simple styling across examples and an `atomic.css` file that is generated (and committed) after atomizer runs.
--   `images/` - Any images used for examples.
--   `*.html` - The actual html files with atomic classes.
--   `atomizer.config.js` - A "kitchen sink" atomizer config with detailed comments on each property. Also the place to add custom values or classes for the examples.
+- `css/` - A `base.css` for some simple styling across examples and an `atomic.css` file that is generated (and committed) after atomizer runs.
+- `images/` - Any images used for examples.
+- `*.html` - The actual html files with atomic classes.
+- `atomizer.config.js` - A "kitchen sink" atomizer config with detailed comments on each property. Also the place to add custom values or classes for the examples.
 
 To render the examples, execute `npm run examples`. This will run atomizer on the example html files, setup a simple dev server and open the examples page in your default browser.
 
@@ -89,8 +89,8 @@ Once the server is started open `http://localhost:4000` to see the website local
 
 The website files are located in a few directories:
 
--   `app/` - The "References" page which uses React on the client to dynamically filter Atomizer classes
--   `docs/` - The main Jekyll site that contains all the markdown files for the website
+- `app/` - The "References" page which uses React on the client to dynamically filter Atomizer classes
+- `docs/` - The main Jekyll site that contains all the markdown files for the website
 
 ### Testing New Rules
 

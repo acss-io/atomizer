@@ -66,9 +66,9 @@ custom: {
 
 In this example, the class `P(logo)` will style a box with a `padding` of `10px` below the first breakpoint, but then this padding will become:
 
--   `12px` inside the `sm` breakpoint
--   `14px` inside the `md` breakpoint
--   `20px` inside the `lg` breakpoint
+- `12px` inside the `sm` breakpoint
+- `14px` inside the `md` breakpoint
+- `20px` inside the `lg` breakpoint
 
 Likewise, any class that uses the variable `gutter` will receive different values depending on the currently active breakpoint.
 
@@ -85,9 +85,9 @@ You can use multiple classes to have styles applied in the context of various br
 </div>
 ```
 
--   Below `700px`, the boxes are displayed on top of each other (`D(f)--sm` on applies over this width)
--   Above `999px`, the boxes are displayed on 2 rows, 2 by 2 (`W(50%)--sm`)
--   Above `1200px`, the boxes are displayed side-by-side, on a single row (`W(25%)--lg`)
+- Below `700px`, the boxes are displayed on top of each other (`D(f)--sm` on applies over this width)
+- Above `999px`, the boxes are displayed on 2 rows, 2 by 2 (`W(50%)--sm`)
+- Above `1200px`, the boxes are displayed side-by-side, on a single row (`W(25%)--lg`)
 
 <p class="noteBox info">The breakpoints for the example below have been chosen so you can see the changes within this page. <strong>Give it a try, resize your viewport!</strong></p>
 
@@ -165,8 +165,8 @@ This example shows how you could change the layout and properties in a named con
 </div>
 ```
 
--   Below `300px` on the container `div`, the boxes are displayed on top of each other (`Fxd(c)--contmw300`)
--   Below `300px` on the container `div`, the headline size will be (`Fz(1.5rem)`)
+- Below `300px` on the container `div`, the boxes are displayed on top of each other (`Fxd(c)--contmw300`)
+- Below `300px` on the container `div`, the headline size will be (`Fz(1.5rem)`)
 
 <p class="noteBox info">The example below is resizable <strong>Give it a try; resize by dragging the bottom right corner of the rounded box</strong></p>
 

@@ -53,9 +53,9 @@ The sections below explain each rule property available to configure. _(\*)denot
 
 ### allowParamToValue
 
--   **Type**: `boolean`
--   **Default**: `false` (`true` for Helper classes)
--   **Required**: `false`
+- **Type**: `boolean`
+- **Default**: `false` (`true` for Helper classes)
+- **Required**: `false`
 
 If the class uses unit values (e.g., `px`, `em`, etc.), enable this option to pass a value with a supported unit of measure. The `value` of the style property will be the replacement token `$0`, which Atomizer will replace with the declared value.
 
@@ -75,9 +75,9 @@ If the class uses unit values (e.g., `px`, `em`, etc.), enable this option to pa
 
 ### arguments
 
--   **Type**: `array<object>`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `array<object>`
+- **Default**: `undefined`
+- **Required**: `false`
 
 An `array` of objects is used to specify predefined values for the class. Each index in the `array` maps to the arguments passed. For each object, keys are names given to the predefined values, and values are the CSS values of the predefined value. The `styles` object defines the `key` as the CSS property name and the value as tokens (`$0`) that will be replaced by the corresponding argument object index.
 
@@ -178,9 +178,9 @@ This will translate to `transform-origin: left bottom`.
 
 ### calculatePercentage
 
--   **Type**: `boolean`
--   **Default**: `true`
--   **Required**: `false`
+- **Type**: `boolean`
+- **Default**: `true`
+- **Required**: `false`
 
 Allows Atomizer to calculate the quotient of a given fraction into a percentage (e.g. `W(1/2`) -> `W(50%)`). Some CSS properties like `aspect-ratio` will want to maintain the fraction and can disable the calculation by changing `calculatePercentage` to `false`.
 
@@ -200,57 +200,57 @@ Allows Atomizer to calculate the quotient of a given fraction into a percentage 
 
 ### description
 
--   **Type**: `string`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `string`
+- **Default**: `undefined`
+- **Required**: `false`
 
 Used by helpers internally for documentation purposes. Not required, but good practice to define.
 
 ### id
 
--   **Type**: `string`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `string`
+- **Default**: `undefined`
+- **Required**: `false`
 
 Used internally by Atomizer for documentation purposes.
 
 ### link
 
--   **Type**: `string`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `string`
+- **Default**: `undefined`
+- **Required**: `false`
 
 A `URL` used by the <a href="{% link reference.md %}">Reference</a> page for helpers to link to internal or external sources.
 
 ### matcher\*
 
--   **Type**: `string`
--   **Default**: `undefined`
--   **Required**: `true`
+- **Type**: `string`
+- **Default**: `undefined`
+- **Required**: `true`
 
 The portion of the CSS class that maps to the unique identification of the class. This **MUST** be unique to avoid conflicts with Atomizer class names.
 
 ### name
 
--   **Type**: `string`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `string`
+- **Default**: `undefined`
+- **Required**: `false`
 
 Name of the rule/helper. Used internally by Atomizer for documentation purposes.
 
 ### noParams
 
--   **Type**: `boolean`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `boolean`
+- **Default**: `undefined`
+- **Required**: `false`
 
 Used internally by Atomizer to reduce the time complexity when building the grammar rules. If a class will not accept unit measurement parameters, then enabling this flag can help Atomizers performance.
 
 ### rules
 
--   **Type**: `object`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `object`
+- **Default**: `undefined`
+- **Required**: `false`
 
 An `object` of custom rules used by helper classes. `rules` can be defined if the helper class needs to define additional Atomizer rules not available by default. Each `key` of the object is the CSS rule. The `value` of the property is an `object` of `key` `value` CSS styles.
 
@@ -285,9 +285,9 @@ An `object` of custom rules used by helper classes. `rules` can be defined if th
 
 ### shorthand
 
--   **Type**: `boolean`
--   **Default**: `undefined`
--   **Required**: `false`
+- **Type**: `boolean`
+- **Default**: `undefined`
+- **Required**: `false`
 
 Whether or not the rule is a [shorthand](https://developer.mozilla.org/en-US/docs/Web/CSS/Shorthand_properties) CSS property (i.e., a property that sets the value of multiple other CSS properties simultaneously).
 
@@ -310,9 +310,9 @@ Whether or not the rule is a [shorthand](https://developer.mozilla.org/en-US/doc
 
 ### styles\*
 
--   **Type**: `object`
--   **Default**: `undefined`
--   **Required**: `true`
+- **Type**: `object`
+- **Default**: `undefined`
+- **Required**: `true`
 
 A CSS object where keys are CSS properties and values are CSS values. If a param is used you can retrieve it using `$<index>`. Multiple properties can be specified depending on the purpose of the custom class or helper.
 
@@ -349,11 +349,11 @@ At build time, Atomizer will dynamically replace the `__START__` or `__END__` to
 
 ### type\*
 
--   **Type**: `string`
--   **Default**: `undefined`
--   **Required**: `true`
+- **Type**: `string`
+- **Default**: `undefined`
+- **Required**: `true`
 
 The type of rule; available options:
 
--   `helper`: Used for customer helper classes
--   `pattern`: Used for custom Atomizer classes
+- `helper`: Used for customer helper classes
+- `pattern`: Used for custom Atomizer classes

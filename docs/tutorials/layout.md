@@ -85,8 +85,8 @@ You can also use `table-header-group` and/or `table-footer-group` to swap boxes 
 
 Flexbox is a one-dimensional layout method for arranging items in rows or columns. Items flex (expand) to fill additional space or shrink to fit into smaller spaces.
 
--   `D(f)` -> `display: flex`
--   `Jc(sb)` -> `justify-content: space-between`
+- `D(f)` -> `display: flex`
+- `Jc(sb)` -> `justify-content: space-between`
 
 ```html
 <div class="D(f) Jc(sb)">

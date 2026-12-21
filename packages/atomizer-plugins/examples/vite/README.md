@@ -13,6 +13,6 @@ Vite will run in `watch` mode and auto re-compile changes. Open the `index.html`
 
 ## Files
 
--   `index.html` - HTML page to execute the Vite bundled assets
--   `index.js` - Simulates creating HTML via JS with Atomizer CSS classes included
--   `vite.config.mjs` - Vite config using the `atomizer-plugins` package
+- `index.html` - HTML page to execute the Vite bundled assets
+- `index.js` - Simulates creating HTML via JS with Atomizer CSS classes included
+- `vite.config.mjs` - Vite config using the `atomizer-plugins` package

@@ -48,7 +48,8 @@ utils.repeatString = function (pattern /*:string*/, count /*:integer*/) {
         if (count & 1) {
             result += pattern;
         }
-        (count >>= 1), (pattern += pattern);
+        count >>= 1;
+        pattern += pattern;
     }
     return result + pattern;
 };

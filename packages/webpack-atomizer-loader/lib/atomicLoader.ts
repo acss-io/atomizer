@@ -120,11 +120,14 @@ const atomicLoader = function (source, map) {
         configs.push(configObject.default);
     }
 
-    const tasks: Promise<void>[] = configs.map((config) => {
-        return parseAndGenerateFile(config, source, validPostcssPlugins, minimize);
-    });
-
-    Promise.all(tasks)
+    // Process configs one at a time, in order. Configs may share a cssDest, so
+    // running them concurrently would let whichever write finishes last win.
+    configs
+        .reduce<Promise<void>>(
+            (previous, config) =>
+                previous.then(() => parseAndGenerateFile(config, source, validPostcssPlugins, minimize)),
+            Promise.resolve()
+        )
         .then(() => {
             return callback(null, source);
         })
