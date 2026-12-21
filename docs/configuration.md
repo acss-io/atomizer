@@ -19,6 +19,8 @@ module.exports = {
 };
 ```
 
+The file can also be an ES module that uses `export default`: an `atomizer.config.js` file in a project with `"type": "module"`, or an `.mjs` file passed with the `--config` option shown below. This needs Node.js 20.19, 22.12 or later, which can `require()` ES modules.
+
 As mentioned above, Atomizer will automatically find this configuration file when executed. However, if you decided to locate the config file in a different directory, then you can specify that location via the `--config` option:
 
 ```shell

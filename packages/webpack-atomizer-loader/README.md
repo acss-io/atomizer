@@ -33,6 +33,7 @@ The loader accepts the below options:
 | Option | Default | Required | Description |
 | --- | --- | --- | --- |
 | `configPath` | `undefined` | No | The path to the Atomic CSS config file. If not specified, empty Atomic CSS configuration will apply. Check [Atomic CSS configuration](#atomic-css-configuration) section. |
+| `config` | `undefined` | No | An Atomic CSS configuration object, with the same shape as the config file. Use it instead of `configPath`, or with it: the loader processes each config in turn, `configPath` first. |
 | `minimize` | `false` | No | Minimizes the resulting CSS file. |
 | `postcssPlugins` | `[]` | No | Array with [PostCSS](https://postcss.org) plugins that will be used to process the CSS generated. |
 
