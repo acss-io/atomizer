@@ -36,22 +36,32 @@ export const unplugin = createUnplugin<Options>((options) => {
     let lastComputedCss = null;
     const isDev = process.env.NODE_ENV === 'development';
 
+    // Writes are chained so they land in order, and so callers can wait for
+    // the file to be on disk: a later write never starts before an earlier
+    // one finishes.
+    let lastWrite: Promise<void> = Promise.resolve();
+
+    // Write the css for the classes found so far. Resolves once the file
+    // holds that css, including when an earlier write already produced it.
+    function write(): Promise<void> {
+        const classes = Array.from(lookup.values()).flat();
+        const config = atomizer.getConfig(classes, options.config);
+        const css = atomizer.getCss(config, options.cssOptions);
+
+        // don't write again if contents are the same; wait for the write
+        // that produced them instead
+        if (lastComputedCss !== css) {
+            lastComputedCss = css;
+            const fileName = options.outfile || 'atomizer.css';
+            lastWrite = lastWrite.catch(() => {}).then(() => outputFile(fileName, css));
+        }
+        return lastWrite;
+    }
+
+    // Throttled writes for dev and watch mode, where nothing waits on them.
     const writeToFile = debounce(
         () => {
-            const classes = Array.from(lookup.values()).flat();
-            const config = atomizer.getConfig(classes, options.config);
-            const css = atomizer.getCss(config, options.cssOptions);
-
-            // don't try to write if contents are gonna be same
-            if (lastComputedCss === css) {
-                return;
-            }
-            lastComputedCss = css;
-
-            const source = css;
-            const fileName = options.outfile || 'atomizer.css';
-
-            outputFile(fileName, source, (e) => {});
+            write().catch(() => {});
         },
         1000,
         { leading: true }
@@ -93,9 +103,12 @@ export const unplugin = createUnplugin<Options>((options) => {
             return html;
         },
 
-        /* Hook used to at the end of the build lifecycle */
+        /* Hook used to at the end of the build lifecycle. Write right away
+           instead of through the debounce, and return the write so the
+           bundler waits until the css file is on disk. */
         buildEnd() {
-            writeToFile();
+            writeToFile.cancel();
+            return write();
         },
     };
 });
