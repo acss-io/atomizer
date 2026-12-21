@@ -99,7 +99,9 @@ export function createEditor(textarea, options) {
         state: EditorState.create({ doc: textarea.value, extensions }),
     });
     textarea.parentNode.insertBefore(view.dom, textarea);
-    textarea.hidden = true;
+    // an inline style, since the site's css sets textareas to display:
+    // inline-block, which overrides the hidden attribute
+    textarea.style.display = 'none';
 
     return {
         getValue() {
