@@ -26,10 +26,18 @@
     "author": "Seth Bertalotto <seth@bertalotto.net>",
     "main": "./dist-cjs/index.js",
     "exports": {
-        "import": "./dist-mjs/index.mjs",
-        "require": "./dist-cjs/index.js"
+        ".": {
+            "import": {
+                "types": "./dist-mjs/index.d.mts",
+                "default": "./dist-mjs/index.mjs"
+            },
+            "require": {
+                "types": "./dist-cjs/index.d.ts",
+                "default": "./dist-cjs/index.js"
+            }
+        }
     },
-    "types": "./dist-mjs/index.d.ts",
+    "types": "./dist-cjs/index.d.ts",
     "files": [
         "dist-cjs",
         "dist-mjs"
@@ -38,7 +46,7 @@
         "build": "npm run build:cjs && npm run build:mjs",
         "build:cjs": "tsc -p tsconfig.cjs.json",
         "build:mjs": "tsc -p tsconfig.mjs.json",
-        "postbuild": "for file in dist-mjs/*.js; do mv -- \"$file\" \"${file%.js}.mjs\"; done",
+        "postbuild": "node scripts/postbuild.mjs",
         "test": "node --experimental-vm-modules ../../node_modules/.bin/jest -c ../../jest.config.js examples/"
     },
     "dependencies": {

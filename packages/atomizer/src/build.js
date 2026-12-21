@@ -48,6 +48,69 @@ module.exports.getConfig = function (configFile) {
     return config;
 };
 
+// Options that can be set in the config file as well as on the command line
+// (#494). A value given on the command line wins.
+const CONFIG_OPTIONS = ['banner', 'bumpMq', 'helpersNamespace', 'namespace', 'rtl', 'rules', 'verbose'];
+
+function notSet(value) {
+    return typeof value === 'undefined' || (Array.isArray(value) && value.length === 0);
+}
+
+/**
+ * Fills in options from the config file for any not given on the command line
+ * @param {import('atomizer').AtomizerConfig} config Atomizer config object
+ * @param {import('atomizer').Options} options Options from the command line or caller
+ * @returns {import('atomizer').Options} The combined options
+ */
+function resolveOptions(config, options) {
+    const resolved = Object.assign({}, options);
+    for (const key of CONFIG_OPTIONS) {
+        if (notSet(resolved[key]) && config && typeof config[key] !== 'undefined') {
+            resolved[key] = config[key];
+        }
+    }
+    // The CLI flag is --bump-mq, the CSS option is bumpMQ: take either spelling
+    if (typeof resolved.bumpMq === 'undefined' && typeof resolved.bumpMQ !== 'undefined') {
+        resolved.bumpMq = resolved.bumpMQ;
+    }
+    if (notSet(resolved.bumpMq) && config && typeof config.bumpMQ !== 'undefined') {
+        resolved.bumpMq = config.bumpMQ;
+    }
+    if (typeof resolved.rules === 'string') {
+        resolved.rules = [resolved.rules];
+    }
+    return resolved;
+}
+module.exports.resolveOptions = resolveOptions;
+
+/**
+ * Turns a banner into a CSS comment followed by a newline, unless it already is a comment
+ * @param {string} banner Banner text, or a complete CSS comment
+ * @returns {string} The banner to put at the top of the CSS
+ */
+function formatBanner(banner) {
+    const text = String(banner).trim();
+    if (!text) {
+        return '';
+    }
+    const comment = text.startsWith('/*') ? text : `/* ${text.replace(/\*\//g, '* /')} */`;
+    return `${comment}\n`;
+}
+module.exports.formatBanner = formatBanner;
+
+/**
+ * Writes the final Atomizer config to a file: a CommonJS module for .js and .cjs
+ * files, JSON otherwise
+ * @param {string} file Destination file
+ * @param {import('atomizer').AtomizerConfig} config The final Atomizer config
+ */
+function writeConfigFile(file, config) {
+    const json = JSON.stringify(config, null, 4);
+    const content = /\.c?js$/.test(file) ? `module.exports = ${json};\n` : `${json}\n`;
+    fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+    fs.writeFileSync(path.resolve(file), content);
+}
+
 /**
  * Executes Atomizer on a given set of files, creating an atomic CSS file (if provided) or returning the atomic CSS as a string
  * @param {string[]} files List of files to parse
@@ -57,10 +120,17 @@ module.exports.getConfig = function (configFile) {
  * @return {string} Atomic CSS if no output file is provided
  */
 module.exports.buildAtomicCss = function (files, config = {}, options = {}, done) {
+    options = resolveOptions(config, options);
+
     const cssOptions = {
         rtl: options.rtl,
         bumpMQ: options.bumpMq,
     };
+
+    // Options: Banner
+    if (typeof options.banner !== 'undefined') {
+        cssOptions.banner = formatBanner(options.banner);
+    }
 
     // Options: Namespace
     if (typeof options.namespace !== 'undefined') {
@@ -100,6 +170,12 @@ module.exports.buildAtomicCss = function (files, config = {}, options = {}, done
 
     // Finalize the config
     config = atomizer.getConfig(classnames, config);
+
+    // Write the final config, if asked to (#65)
+    if (options.configOutfile) {
+        writeConfigFile(options.configOutfile, config);
+        warn(`Config ${chalk.cyan(options.configOutfile)} updated.`);
+    }
 
     // Create the CSS
     const content = atomizer.getCss(config, cssOptions);
