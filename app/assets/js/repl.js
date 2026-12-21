@@ -1,49 +1,35 @@
 /* global gtag */
 
-import CodeMirror from 'codemirror';
-import 'codemirror/mode/xml/xml.js';
-import 'codemirror/mode/css/css.js';
-import 'codemirror/mode/javascript/javascript.js';
+import { html } from '@codemirror/lang-html';
+import { css as cssLanguage } from '@codemirror/lang-css';
+import { json } from '@codemirror/lang-json';
 import Atomizer from 'atomizer';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
+import { createEditor } from './repl-editor.js';
 
 // message container
 const message = document.getElementById('message');
 
 // markup editor instance
-const markup = document.getElementById('markup');
-const markupEditor = CodeMirror.fromTextArea(markup, {
-    htmlMode: true,
-    indentUnit: 4,
+const markupEditor = createEditor(document.getElementById('markup'), {
+    language: html(),
     lineNumbers: true,
-    lineWrapping: true,
-    mode: 'xml',
-    theme: 'material-darker',
+    onChange: () => updatePreview(),
 });
-markupEditor.setSize('100%', '100%');
 
 // css editor instance
-const css = document.getElementById('css');
-const cssEditor = CodeMirror.fromTextArea(css, {
-    indentUnit: 4,
-    lineWrapping: true,
-    mode: 'css',
+const cssEditor = createEditor(document.getElementById('css'), {
+    language: cssLanguage(),
     readOnly: true,
-    theme: 'material-darker',
 });
-cssEditor.setSize('100%', '100%');
 
 // config editor instance
-const config = document.getElementById('config');
-const configEditor = CodeMirror.fromTextArea(config, {
-    indentUnit: 4,
+const configEditor = createEditor(document.getElementById('config'), {
+    language: json(),
     lineNumbers: true,
-    lineWrapping: true,
-    mode: 'javascript',
-    theme: 'material-darker',
+    onChange: () => updatePreview(),
 });
-configEditor.setSize('100%', '100%');
 
 // local storage management
 function saveToLocalStorage() {
@@ -88,7 +74,6 @@ function updatePreview() {
 
     // save it in the css editor
     cssEditor.setValue(`/** Generated Atomic CSS */\n${acss}`);
-    cssEditor.save();
 
     // update the iframe preview
     const preview = document.getElementById('preview');
@@ -152,9 +137,7 @@ function toggleFullScreen() {
     }
 }
 
-// attach listeners
-markupEditor.on('change', updatePreview);
-configEditor.on('change', updatePreview);
+// attach listeners (the editors call updatePreview when their text changes)
 document.getElementById('save').addEventListener('click', createZip);
 document.getElementById('fullscreen').addEventListener('click', toggleFullScreen);
 
