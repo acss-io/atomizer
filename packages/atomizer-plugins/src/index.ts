@@ -120,3 +120,5 @@ export const esbuild = unplugin.esbuild;
 export const rollup = unplugin.rollup;
 export const vite = unplugin.vite;
 export const webpack = unplugin.webpack;
+
+export type { Options } from './types';
