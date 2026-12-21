@@ -214,6 +214,47 @@ describe('JSS', () => {
             };
             expect(result).toEqual(expected);
         });
+        it('should combine every matching selector into the first one', () => {
+            const result = JSS.combineSelectors({
+                main: [
+                    { selector: '.a', prop: 'color', value: 'red' },
+                    { selector: '.b', prop: 'margin', value: '0' },
+                    { selector: '.c', prop: 'color', value: 'red' },
+                    { selector: '.d', prop: 'margin', value: '1px' },
+                    { selector: '.e', prop: 'color', value: 'red' },
+                ],
+            });
+            expect(result.main.map((e) => e.selector)).toEqual(['.a, .c, .e', '.b', false, '.d', false]);
+        });
+        it('should not combine selectors that only differ in how prop and value split', () => {
+            const result = JSS.combineSelectors({
+                main: [
+                    { selector: '.a', prop: 'a:b', value: 'c' },
+                    { selector: '.b', prop: 'a', value: 'b:c' },
+                ],
+            });
+            expect(result.main.map((e) => e.selector)).toEqual(['.a', '.b']);
+        });
+        it('should keep page-only pseudo-classes out of combined selectors (#580)', () => {
+            const result = JSS.combineSelectors({
+                main: [
+                    { selector: '.Mx\\(0\\)', prop: 'margin-right', value: '0' },
+                    { selector: '.Mend\\(0\\)\\:l:left', prop: 'margin-right', value: '0' },
+                    { selector: '.Mend\\(0\\)\\:r:right', prop: 'margin-right', value: '0' },
+                    { selector: '.Mend\\(0\\)\\:fi:first', prop: 'margin-right', value: '0' },
+                    { selector: '.Mend\\(0\\)\\:lc:last-child', prop: 'margin-right', value: '0' },
+                    { selector: '.Mend\\(0\\)\\:fc:first-child', prop: 'margin-right', value: '0' },
+                ],
+            });
+            expect(result.main.map((e) => e.selector)).toEqual([
+                '.Mx\\(0\\), .Mend\\(0\\)\\:lc:last-child, .Mend\\(0\\)\\:fc:first-child',
+                '.Mend\\(0\\)\\:l:left',
+                '.Mend\\(0\\)\\:r:right',
+                '.Mend\\(0\\)\\:fi:first',
+                false,
+                false,
+            ]);
+        });
     });
     describe('extractedToStylesheet()', () => {
         it('should return a stylesheet object given an extracted object', () => {

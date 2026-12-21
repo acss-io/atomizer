@@ -73,22 +73,33 @@ JSS.extractProperties = function (extracted /*:Extracted*/, jss /*:JssFlat*/, bl
     return extracted;
 };
 
-// combine selectors in an extracted object
+// `:left`, `:right` and `:first` are only valid in `@page` rules. A browser
+// drops a whole selector list when one selector in it is invalid, so a
+// selector using one of them must never be combined with others (#580).
+// Escaped colons (`\:l` in a class name) and longer names such as
+// `:first-child` don't match.
+const PAGE_ONLY_PSEUDO = /(?<!\\):(?:left|right|first)(?![-\w])/;
+
+// combine selectors in an extracted object: every selector with the same
+// prop and value joins the first one's rule. One pass with a map keyed on
+// prop and value, instead of comparing every pair (#234).
 JSS.combineSelectors = function (extracted /*:Extracted*/) /*:Extracted*/ {
-    let extracts;
     for (const block in extracted) {
-        extracts = extracted[block];
+        const extracts = extracted[block];
+        const firstIndex = new Map();
+
         for (let i = 0, l = extracts.length; i < l; i += 1) {
-            for (let j = i + 1; j < l; j += 1) {
-                // combine if prop and value match
-                if (extracts[i].prop === extracts[j].prop && extracts[i].value === extracts[j].value) {
-                    if (extracts[j].selector) {
-                        extracts[i].selector += `, ${extracts[j].selector}`;
-                    } else {
-                        extracts[i].selector = false;
-                    }
-                    extracts[j].selector = false; // marking for removal
-                }
+            const extract = extracts[i];
+            if (!extract.selector || PAGE_ONLY_PSEUDO.test(extract.selector)) {
+                continue;
+            }
+
+            const key = `${extract.prop}\n${extract.value}`;
+            if (firstIndex.has(key)) {
+                extracts[firstIndex.get(key)].selector += `, ${extract.selector}`;
+                extract.selector = false; // marking for removal
+            } else {
+                firstIndex.set(key, i);
             }
         }
     }
