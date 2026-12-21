@@ -29,6 +29,11 @@ program
     .option('-c, --config [file]', 'source config file')
     .option('-r, --rules [file]', 'custom rules file (argument may be passed multiple times)', collect, [])
     .option('-o, --outfile [file]', 'destination config file')
+    .option(
+        '--config-outfile [file]',
+        'also write the final config (with every class name found) to this file, as JSON or a .js module'
+    )
+    .option('--banner [text]', 'adds a comment with the given text to the top of the generated CSS')
     .option('-n, --namespace [namespace]', 'adds the given namespace to all generated Atomic CSS selectors')
     .option('-H, --helpersNamespace [namespace]', 'adds the given namespace to all helper selectors')
     .option(

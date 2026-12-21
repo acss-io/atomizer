@@ -1,32 +1,42 @@
 declare module 'atomizer' {
-    export interface Options {
+    /** Options that can be set in the config file too. A value given on the command line wins. */
+    export interface ConfigFileOptions {
+        /** Text, or a whole CSS comment, to put at the top of the generated CSS */
+        banner?: string;
         /** Increases specificity of media queries a small amount */
         bumpMQ?: boolean;
-        /** Source config file, defaults to "atomizer.config.js" */
-        config?: string;
-        /** Excluded file pattern */
-        exclude?: string;
+        /** Increases specificity of media queries a small amount (same as `bumpMQ`, as the `--bump-mq` flag spells it) */
+        bumpMq?: boolean;
         /** Adds the given namespace to all helper selectors */
         helpersNamespace?: string;
         /** Adds the given namespace to all generated Atomic CSS selectors */
         namespace?: string;
+        /** Swaps `start` and `end` keyword replacements with `right` and `left` */
+        rtl?: boolean;
+        /** Paths to custom rules files */
+        rules?: string | string[];
+        /** Show additional log info (warnings) */
+        verbose?: boolean;
+    }
+
+    export interface Options extends ConfigFileOptions {
+        /** Source config file, defaults to "atomizer.config.js" */
+        config?: string;
+        /** Also write the final config, with every class name found, to this file (JSON, or a module for .js) */
+        configOutfile?: string;
+        /** Excluded file pattern */
+        exclude?: string | string[];
         /** Destination of CSS output file */
         outfile?: string;
         /** Hide processing info */
         quiet?: boolean;
         /** Process all files recursively in the path */
         recursive?: boolean;
-        /** Swaps `start` and `end` keyword replacements with `right` and `left` */
-        rtl?: boolean;
-        /** Path to custom rules file */
-        rules?: string;
         /** Bail if missing declarations such as break points */
         strict?: boolean;
-        /** Show additional log info (warnings) */
-        verbose?: boolean;
     }
 
-    export interface AtomizerConfig {
+    export interface AtomizerConfig extends ConfigFileOptions {
         /** Custom media queries */
         breakPoints?: Record<string, string>;
         /** List of allow listed Atomizer class names */
