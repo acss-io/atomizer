@@ -15,7 +15,7 @@ This is a monorepo of the various Atomizer ecosystem packages.
 ### Plugins
 
 - Grunt : [grunt-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/grunt-atomizer)
-- Gulp : [gulp-atomizer](https://github.com/acss-io/gulp-atomizer)
+- Gulp : [gulp-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/gulp-atomizer)
 - Metalsmith : [metalsmith-atomizer](https://github.com/tests-always-included/metalsmith-atomizer)
 - Webpack : [webpack-atomizer-loader](https://github.com/acss-io/atomizer/tree/main/packages/webpack-atomizer-loader)
 - Boot-clj : [boot-atomizer](https://github.com/azizzaeny/boot-atomizer)

@@ -1,60 +1,71 @@
 # gulp-atomizer
 
-Gulp plugin for [Atomizer](https://github.com/yahoo/atomizer).
+Gulp plugin for [Atomizer](https://acss.io/).
 
-[![npm version](https://badge.fury.io/js/gulp-atomizer.svg)](https://badge.fury.io/js/gulp-atomizer) [![Package Quality](http://npm.packagequality.com/shield/gulp-atomizer.svg)](http://packagequality.com/#?package=gulp-atomizer)
+[![npm version](https://badge.fury.io/js/gulp-atomizer.svg)](https://badge.fury.io/js/gulp-atomizer)
+
+It reads the files in the stream, finds the Atomizer classes they use and emits one CSS file with the matching rules. The source files themselves are not passed on.
+
+Requires Node.js 20 or later. Works with gulp 4 and 5.
 
 ## Installation
+
 ```bash
 npm install --save-dev gulp-atomizer
 ```
 
 ## Example
-```js
-var gulp = require('gulp');
-var acss = require('gulp-atomizer');
 
-gulp.task('acss', function() {
-  return gulp.src('./*.html')
-    .pipe(acss())
-    .pipe(gulp.dest('dist'));
-});
+```js
+import gulp from 'gulp';
+import acss from 'gulp-atomizer';
+
+export function css() {
+    return gulp.src('./src/*.html').pipe(acss()).pipe(gulp.dest('dist'));
+}
+
+export function watch() {
+    gulp.watch('./src/*.html', css);
+}
 ```
 
+CommonJS works too: `const acss = require('gulp-atomizer');`.
+
 ## Full API Example
+
 ```js
-var gulp = require('gulp');
-var acss = require('gulp-atomizer');
+import gulp from 'gulp';
+import acss from 'gulp-atomizer';
+import acssConfig from './atomizer.config.js';
+import rules from './rules.js';
 
-gulp.task('acss', function() {
-  return gulp.src('./*.html')
-
-    .pipe(acss({
-      // the filename of your output file.
-      // Default is `atomic.css`
-      outfile: 'atoms.css',
-      // Configuration options to pass to atomizer.
-      // This will have your variables, breakpoint definitions, etc.
-      // Either `require` it from a separate file or include it inline
-      acssConfig: require('./acssConf.js'),
-      // Custom css generation options to pass to atomizer's `getCSS` function.
-      // This is an undocumented feature of atomizer, so I don't test for it.
-      cssOptions: {
-        namespace: '#atomic'
-      },
-      // A hook for another undocumented feature of atomizer.  
-      // You can use it to create custom ACSS 'functions'.
-      // Calls `acss.addRules(options.addRules)` under the hood.
-      // See the tests for an example of how to use this.
-      addRules: require('./rules.js')
-    }))
-
-    .pipe(gulp.dest('dist'));
-});
+export function css() {
+    return gulp
+        .src('./src/*.html')
+        .pipe(
+            acss({
+                // The filename of the output file. Default is `atomic.css`.
+                // You can also pass it as the only argument: `acss('atoms.css')`.
+                outfile: 'atoms.css',
+                // Atomizer configuration: custom values, breakpoints, etc.
+                acssConfig,
+                // Options passed to Atomizer's `getCss()`.
+                cssOptions: {
+                    namespace: '#atomic',
+                },
+                // Custom Atomizer rules, passed to `acss.addRules()`.
+                // See `test/rules.js` for an example.
+                addRules: rules,
+            })
+        )
+        .pipe(gulp.dest('dist'));
+}
 ```
 
 ## Testing
-Uses [Mocha](http://mochajs.org/) under the hood.
+
+Run from the root of the [atomizer monorepo](https://github.com/acss-io/atomizer):
+
 ```bash
-npm run test
+npm test -w gulp-atomizer
 ```

@@ -7,7 +7,7 @@ title: Gulp
 
 ## Install the package
 
-[gulp-atomizer](https://github.com/acss-io/gulp-atomizer) is a Gulp plugin for Atomizer. Install the package in your project first:
+[gulp-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/gulp-atomizer) is a Gulp plugin for Atomizer. Install the package in your project first:
 
 ```shell
 npm i gulp-atomizer -D

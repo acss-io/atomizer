@@ -1,93 +1,79 @@
-/* eslint-env node, gulp */
+const path = require('node:path');
+const { Transform } = require('node:stream');
+const Atomizer = require('atomizer');
 
-var Atomizer = require('atomizer')
-var arrayUniq = require('array-uniq')
-var path = require('path')
-var through = require('through2')
+const PLUGIN_NAME = 'gulp-atomizer';
 
-// Parse text to find Atomic CSS classes
-// var foundClasses = atomizer.findClassNames()
-
-// Generate Atomizer configuration from an array of Atomic classnames
-// var finalConfig = atomizer.getConfig(foundClasses, defaultConfig)
-
-// Generate Atomic CSS from configuration
-// var css = atomizer.getCss(finalConfig)
-
-module.exports = function (options = {}) {
-  if (typeof options === 'string') {
-    options = { outfile: options }
-  }
-
-  // destructure options
-  let {outfile, acssConfig, cssOptions, addRules} = options
-
-  // default options
-  outfile = outfile || 'atomic.css'
-  acssConfig = acssConfig || {}
-
-  // global variables
-  var latestFile
-  var latestMod
-  var foundClasses = []
-  var acss
-
-  // create the file handler
-  var gulpTransformer = function (file, unused, cb) {
-    if (file.isNull()) {
-      // nothing to do
-      return cb(null, file)
-    } else if (file.isStream()) {
-      // file.contents is a Stream.  We don't support streams
-      this.emit('error', new PluginError(PLUGIN_NAME, 'Streams not supported!'))
-    } else if (file.isBuffer()) {
-      // lazy init the acss class
-      if (!acss) {
-        acss = new Atomizer()
-
-        if (addRules) {
-          acss.addRules(addRules)
-        }
-      }
-
-      // generate the class names and push them into the global collector array
-      var html = String(file.contents)
-      var classes = acss.findClassNames(html)
-      foundClasses = Array.prototype.concat(foundClasses, classes)
-
-      // make a note of this file if it's the newer than we've seen before
-      if (!latestMod || file.stat && file.stat.mtime > latestMod) {
-        latestFile = file
-        latestMod = file.stat && file.stat.mtime
-      }
-
-      // tell the engine we're done
-      cb()
+/**
+ * Gulp plugin that collects Atomizer classes from every file in the stream
+ * and emits a single CSS file with the generated rules.
+ *
+ * @param {string|object} [options] output file name, or an options object
+ * @param {string} [options.outfile='atomic.css'] name of the generated CSS file
+ * @param {object} [options.acssConfig={}] Atomizer config (custom values, breakPoints, etc.)
+ * @param {object} [options.cssOptions] options passed to `atomizer.getCss()`
+ * @param {object[]} [options.addRules] custom rules passed to `atomizer.addRules()`
+ * @returns {Transform} an object-mode stream
+ */
+module.exports = function gulpAtomizer(options = {}) {
+    if (typeof options === 'string') {
+        options = { outfile: options };
     }
-  }
 
-  var endStream = function (cb) {
-    // nothing in, nothing out
-    if (!latestFile || !acss) {
-      return cb()
-    }
-    // remove duplicate classes
-    var classes = arrayUniq(foundClasses)
-    // merge the classes into the user's config
-    var finalConfig = acss.getConfig(classes, acssConfig)
-    // get the actual css
-    var cssOut = acss.getCss(finalConfig, cssOptions)
+    const { outfile = 'atomic.css', acssConfig = {}, cssOptions, addRules } = options || {};
 
-    // create the output file
-    // (take the metadata from most recent file)
-    var atomicFile = latestFile.clone({contents: false})
-    atomicFile.path = path.join(latestFile.base, outfile)
-    atomicFile.contents = new Buffer(cssOut)
+    const foundClasses = new Set();
+    let latestFile;
+    let latestMod;
+    let acss;
 
-    // all done!
-    this.push(atomicFile)
-    cb()
-  }
+    return new Transform({
+        objectMode: true,
+        transform(file, encoding, cb) {
+            if (file.isNull()) {
+                // nothing to do
+                return cb(null, file);
+            }
+            if (file.isStream()) {
+                return cb(new Error(`${PLUGIN_NAME}: Streams not supported!`));
+            }
 
-  return through.obj(gulpTransformer, endStream)
-}
+            // lazy init the atomizer instance
+            if (!acss) {
+                acss = new Atomizer();
+                if (addRules) {
+                    acss.addRules(addRules);
+                }
+            }
+
+            // collect the class names found in this file
+            for (const className of acss.findClassNames(String(file.contents))) {
+                foundClasses.add(className);
+            }
+
+            // keep the newest file; the output file takes its metadata
+            const mtime = file.stat && file.stat.mtime;
+            if (!latestMod || mtime > latestMod) {
+                latestFile = file;
+                latestMod = mtime;
+            }
+
+            return cb();
+        },
+        flush(cb) {
+            // nothing in, nothing out
+            if (!latestFile || !acss) {
+                return cb();
+            }
+
+            const finalConfig = acss.getConfig([...foundClasses], acssConfig);
+            const css = acss.getCss(finalConfig, cssOptions);
+
+            const atomicFile = latestFile.clone({ contents: false });
+            atomicFile.path = path.join(latestFile.base, outfile);
+            atomicFile.contents = Buffer.from(css);
+
+            return cb(null, atomicFile);
+        },
+    });
+};

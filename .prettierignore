@@ -27,5 +27,9 @@ examples/layout.html
 # grunt test files
 packages/grunt-atomizer/test/
 
+# gulp test fixtures
+packages/gulp-atomizer/test/*.css
+packages/gulp-atomizer/test/*.html
+
 # snippets
 packages/atomic-css-snippets/snippets.json

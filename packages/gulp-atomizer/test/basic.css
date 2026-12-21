@@ -1,17 +1,17 @@
-.Bgc\(\#ccc\) {
-  background-color: #ccc;
-}
 .Bgc\(\#add8e6\) {
   background-color: #add8e6;
+}
+.Bgc\(\#ccc\) {
+  background-color: #ccc;
 }
 .Bgc\(green\) {
   background-color: green;
 }
-.D\(ib\) {
-  display: inline-block;
-}
 .D\(f\) {
   display: flex;
+}
+.D\(ib\) {
+  display: inline-block;
 }
 .Fw\(b\) {
   font-weight: bold;
