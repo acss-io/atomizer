@@ -1,4 +1,7 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
-    "rewrites": [{ "source": "/atomizer/:path*", "destination": "/:path*" }]
+    "rewrites": [
+        { "source": "/atomizer/", "destination": "/index.html" },
+        { "source": "/atomizer/:path*", "destination": "/:path*" }
+    ]
 }
