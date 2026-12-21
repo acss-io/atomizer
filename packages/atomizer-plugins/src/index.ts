@@ -42,15 +42,14 @@ export const unplugin = createUnplugin<Options>((options) => {
     let lastWrite: Promise<void> = Promise.resolve();
 
     // Write the css for the classes found so far. Resolves once the file
-    // holds that css, including when an earlier write already produced it.
-    function write(): Promise<void> {
+    // holds that css. Unless `force` is set, a write is skipped when the css
+    // is unchanged, and the promise waits for the write that produced it.
+    function write(force = false): Promise<void> {
         const classes = Array.from(lookup.values()).flat();
         const config = atomizer.getConfig(classes, options.config);
         const css = atomizer.getCss(config, options.cssOptions);
 
-        // don't write again if contents are the same; wait for the write
-        // that produced them instead
-        if (lastComputedCss !== css) {
+        if (force || lastComputedCss !== css) {
             lastComputedCss = css;
             const fileName = options.outfile || 'atomizer.css';
             lastWrite = lastWrite.catch(() => {}).then(() => outputFile(fileName, css));
@@ -88,7 +87,7 @@ export const unplugin = createUnplugin<Options>((options) => {
             lookup.set(id, atomizer.findClassNames(code));
 
             // only execute in dev mode to avoid writing to disk for production builds
-            // buildEnd will handle production builds
+            // writeBundle will handle production builds
             if (isDev) {
                 writeToFile();
             }
@@ -103,12 +102,16 @@ export const unplugin = createUnplugin<Options>((options) => {
             return html;
         },
 
-        /* Hook used to at the end of the build lifecycle. Write right away
-           instead of through the debounce, and return the write so the
+        /* Runs after the bundler has written its output: rollup and vite
+           after writing files, webpack after emit, esbuild at build end.
+           Writing here, rather than in buildEnd, means a bundler that empties
+           its output directory (vite does) can't delete the css afterwards.
+           Write right away instead of through the debounce, always (an
+           earlier write may have been deleted), and return the write so the
            bundler waits until the css file is on disk. */
-        buildEnd() {
+        writeBundle() {
             writeToFile.cancel();
-            return write();
+            return write(true);
         },
     };
 });

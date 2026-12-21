@@ -121,7 +121,7 @@ describe('Atomizer()', () => {
                         },
                     },
                 ]);
-            }).toThrowError();
+            }).toThrow();
         });
         it("doesn't throw if a rule with the same definition already exists", () => {
             const rules = [
@@ -146,7 +146,7 @@ describe('Atomizer()', () => {
                         },
                     },
                 ]);
-            }).not.toThrowError();
+            }).not.toThrow();
         });
         it('adds a new rule to the atomizer instance and resets the syntax', () => {
             const atomizer = new Atomizer();
@@ -913,7 +913,7 @@ describe('Atomizer()', () => {
             };
             expect(function () {
                 atomizer.getCss(config);
-            }).toThrowError();
+            }).toThrow();
         });
         it('returns expected css value with breakpoints', () => {
             const atomizer = new Atomizer(null, [
@@ -997,7 +997,7 @@ describe('Atomizer()', () => {
             };
             expect(function () {
                 atomizer.getCss(config);
-            }).toThrowError();
+            }).toThrow();
         });
         it("throws if breakpoints aren't passed as an object", () => {
             const atomizer = new Atomizer();
@@ -1007,7 +1007,7 @@ describe('Atomizer()', () => {
             };
             expect(function () {
                 atomizer.getCss(config);
-            }).toThrowError();
+            }).toThrow();
         });
         it('returns namespaced css when a namespace is specified in options', () => {
             const atomizer = new Atomizer(null, [
@@ -1194,7 +1194,7 @@ describe('Atomizer()', () => {
             // execute and assert
             expect(function () {
                 Atomizer.escapeSelector();
-            }).toThrowError(TypeError);
+            }).toThrow(TypeError);
         });
         it('returns the original string if the param is not a string', () => {
             // execute and assert

@@ -13,16 +13,15 @@ describe('rollup', () => {
         rmSync(atomizerCssPath, { force: true });
 
         const bundle = await rollup(rollupConfig);
-
-        // the plugin writes the css in buildEnd, which rollup() waits for,
-        // so the file must be complete before the bundle is written
-        const css = readFileSync(atomizerCssPath, 'utf8');
-        expect(css).toMatchSnapshot();
-
         await bundle.write({
             file: join(__dirname, '..', 'dist', 'main.js'),
             format: 'esm',
         });
         await bundle.close();
+
+        // the plugin writes the css in writeBundle, which bundle.write()
+        // waits for, so the file must be complete now
+        const css = readFileSync(atomizerCssPath, 'utf8');
+        expect(css).toMatchSnapshot();
     });
 });
