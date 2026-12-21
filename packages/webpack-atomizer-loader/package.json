@@ -1,6 +1,6 @@
 {
     "name": "webpack-atomizer-loader",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Webpack loader for compiling atomic css",
     "main": "index.js",
     "scripts": {
@@ -22,7 +22,7 @@
     "author": "tom76kimo <tom76kimo@gmail.com> ",
     "license": "MIT",
     "dependencies": {
-        "atomizer": "^3.22.0",
+        "atomizer": "^3.31.0",
         "cssnano": "^7.1.9",
         "postcss": "^8.4.32"
     },
