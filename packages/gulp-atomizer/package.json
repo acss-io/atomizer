@@ -1,0 +1,35 @@
+{
+  "name": "gulp-atomizer",
+  "version": "3.0.7",
+  "description": "Gulp plugin for Atomizer",
+  "tags": "gulpplugin",
+  "main": "index.js",
+  "scripts": {
+    "test": "./node_modules/.bin/mocha"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/acss-io/gulp-atomizer.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/acss-io/gulp-atomizer/issues"
+  },
+  "homepage": "https://github.com/acss-io/gulp-atomizer#readme",
+  "dependencies": {
+    "array-uniq": "^1.0.3",
+    "atomizer": "^3.3.2",
+    "event-stream": "^3.3.2",
+    "lodash": "^3.10.1",
+    "through2": "^2.0.0",
+    "vinyl-fs": "^2.2.1"
+  },
+  "devDependencies": {
+    "eslint": "^1.10.3",
+    "mocha": "^2.3.4"
+  },
+  "engines": {
+    "node": ">=6.7.0"
+  }
+}
