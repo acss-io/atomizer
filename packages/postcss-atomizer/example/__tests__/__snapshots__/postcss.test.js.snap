@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`postcss should create post css 1`] = `
 "/* dummy test */.Bdrs\\(\\.5rem\\) {
