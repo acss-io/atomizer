@@ -100,6 +100,16 @@ describe('atomizer', () => {
             expect(stdout).toMatchSnapshot();
         });
 
+        it('--config with an ES module', async () => {
+            const configFixture = path.resolve(fixtureDir, 'config', 'config.html');
+            const cjsConfig = path.resolve(fixtureDir, 'config', 'atomizer.config.js');
+            const esmConfig = path.resolve(fixtureDir, 'config', 'atomizer.config.mjs');
+            const cjs = await execFileAsync('node', [atomizer, configFixture, '--config', cjsConfig]);
+            const esm = await execFileAsync('node', [atomizer, configFixture, '--config', esmConfig]);
+            expect(esm.stdout).toContain('.H\\(uh\\)');
+            expect(esm.stdout).toEqual(cjs.stdout);
+        });
+
         it('--exclude', async () => {
             const { stdout } = await execFileAsync('node', [atomizer, htmlFixture, '--exclude', 'test.html']);
             expect(stdout).toEqual(''); // exluding the default file should result in an empty output
