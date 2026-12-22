@@ -1,6 +1,7 @@
 'use strict';
 
-const { formatBanner, resolveOptions } = require('../src/build');
+const path = require('path');
+const { formatBanner, getConfig, resolveOptions } = require('../src/build');
 
 describe('build', () => {
     describe('formatBanner()', () => {
@@ -15,6 +16,20 @@ describe('build', () => {
         });
         it('returns nothing for an empty banner', () => {
             expect(formatBanner('')).toBe('');
+        });
+    });
+
+    describe('getConfig()', () => {
+        const configDir = path.resolve(__dirname, 'fixtures', 'config');
+
+        it('loads a CommonJS config', () => {
+            expect(getConfig(path.join(configDir, 'atomizer.config.js')).custom).toEqual({ uh: '79px' });
+        });
+        it('uses the default export of a transpiled ES module', () => {
+            expect(getConfig(path.join(configDir, 'transpiled.config.js'))).toEqual({
+                custom: { uh: '79px' },
+                classNames: ['H(uh)'],
+            });
         });
     });
 
