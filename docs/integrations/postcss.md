@@ -7,18 +7,32 @@ title: PostCSS
 
 ## Install the plugin
 
-A [PostCSS](https://postcss.org/) plugin is available as part of the [`postcss-atomizer`](https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer) package. Install the package in your project first.
+A [PostCSS](https://postcss.org/) plugin is available as part of the [`postcss-atomizer`](https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer) package. Install it in your project, together with PostCSS and the [PostCSS CLI](https://github.com/postcss/postcss-cli) to run it.
 
 ```shell
-npm i postcss-atomizer postcss -D
+npm i postcss-atomizer postcss postcss-cli -D
 ```
+
+## Create your Atomizer config
+
+Create an `./atomizer.config.js` config file so that Atomizer can find the files that use Atomizer classes.
+
+```js
+module.exports = {
+    content: [
+        './*.html',
+        './src/**/*.{html,js}',
+    ],
+}
+```
+
+<p class="noteBox info">If your <code>package.json</code> sets <code>"type": "module"</code>, name the file <code>atomizer.config.cjs</code> instead, and pass <code>config: './atomizer.config.cjs'</code> to the plugin. The plugin loads the config with <code>require()</code>.</p>
 
 ## Update the config
 
-Add the Atomizer plugin to your PostCSS config.
+Add the Atomizer plugin to your `./postcss.config.js` file.
 
 ```js
-// postcss.config.js
 const atomizer = require('postcss-atomizer');
 
 module.exports = {
@@ -32,6 +46,8 @@ module.exports = {
 
 ## Add Atomizer to your main.css file
 
+The plugin replaces the `@atomizer` rule with the generated CSS.
+
 ```css
 /* main.css */
 @atomizer;
@@ -39,7 +55,15 @@ module.exports = {
 
 ## Start your dev setup
 
-Run your build setup as configured in your project's `./package.json`.
+Add a `dev` script to your `./package.json` that builds `main.css` and rebuilds it when your files change.
+
+```json
+"scripts": {
+    "dev": "postcss main.css -o dist/main.css --watch"
+}
+```
+
+Then run it.
 
 ```shell
 npm run dev
@@ -47,7 +71,7 @@ npm run dev
 
 ## Begin using Atomizer
 
-Add the generated PostCSS CSS to your template, then start adding Atomizer classes to your markup.
+Add the generated CSS to your template, then start adding Atomizer classes to your markup.
 
 ```html
 <!DOCTYPE html>

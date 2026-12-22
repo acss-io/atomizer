@@ -7,38 +7,24 @@ title: SvelteKit
 
 ## Create a new project
 
-If you do not have a project setup already, you can create a new one using SvelteKit's [Getting Started](https://kit.svelte.dev/docs/introduction#getting-started) page.
+If you do not have a project setup already, you can create a new one using SvelteKit's [Creating a project](https://svelte.dev/docs/kit/creating-a-project) guide.
 
 ```shell
-npm create svelte@latest my-app
+npx sv create my-app
 cd my-app
-npm install
 ```
 
 ## Install the PostCSS plugin
 
-For a [SvelteKit](https://kit.svelte.dev/) project, the [`postcss-atomizer`](https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer) library makes it easy to setup Atomizer.
+SvelteKit builds with Vite, which runs [PostCSS](https://vite.dev/guide/features#postcss) on your CSS files, so the [`postcss-atomizer`](https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer) plugin is all you need to setup Atomizer in a [SvelteKit](https://svelte.dev/docs/kit/introduction) project.
 
 ```shell
-npm i postcss-atomizer -D
-```
-
-## Enable PostCSS
-
-Update your `svelte.config.js` file, to import `vitePreprocess` to enable processing `<style>` blocks as PostCSS.
-
-```js
-import { vitePreprocess } from '@sveltejs/kit/vite';
-
-const config = {
-    // ...
-    preprocess: vitePreprocess(),
-}
+npm install postcss-atomizer -D
 ```
 
 ## Create your Atomizer config
 
-Create the `./atomizer.config.cjs` config file so that Atomizer can parse your SvelteKit files.
+Create an `./atomizer.config.cjs` config file so that Atomizer can parse your SvelteKit files.
 
 ```js
 module.exports = {
@@ -48,14 +34,16 @@ module.exports = {
 }
 ```
 
+<p class="noteBox info">New SvelteKit projects set <code>"type": "module"</code> in their <code>package.json</code>, so the Atomizer config uses the <code>.cjs</code> extension to stay a CommonJS file.</p>
+
 ## Create the PostCSS config
 
-Create the `./postcss.config.cjs` file to configure the Atomizer plugin.
+Create the `./postcss.config.js` file to add the Atomizer plugin.
 
 ```js
-const atomizer = require('postcss-atomizer');
+import atomizer from 'postcss-atomizer';
 
-module.exports = {
+export default {
     plugins: [
         atomizer({
             config: './atomizer.config.cjs',
@@ -64,29 +52,28 @@ module.exports = {
 };
 ```
 
-## Add the CSS file
+## Create the Atomizer CSS file
 
-Create an a stub `./src/app.css` file with a generic comment (Svelte will not build properly if its empty).
+Create a `./src/app.css` file. The plugin replaces the `@atomizer` rule with the generated CSS.
 
 ```css
-/** todo */
+@atomizer;
 ```
 
 ## Import the CSS
 
-Add a new file `./src/routes/+layout.svelte` which includes the CSS file:
+Import the CSS file in the `<script>` block of the existing `./src/routes/+layout.svelte` file, so that every page gets it.
 
 ```html
-<script>
-    import "../app.css";
+<script lang="ts">
+    import '../app.css';
+    // ...
 </script>
-
-<slot />
 ```
 
 ## Start your build process
 
-Run your build setup as configured in your project's `package.json`.
+Run your build setup as configured in your project's `./package.json`.
 
 ```shell
 npm run dev

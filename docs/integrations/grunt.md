@@ -1,5 +1,5 @@
 ---
-description: A simple guide to setup Grunt with PostCSS.
+description: A simple guide to setup Atomizer with Grunt.
 layout: docs
 section: docs
 title: Grunt
@@ -7,10 +7,10 @@ title: Grunt
 
 ## Install the package
 
-Install [grunt-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/grunt-atomizer) to configure and execute Atomizer.
+Install [Grunt](https://gruntjs.com/), [grunt-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/grunt-atomizer) to configure and execute Atomizer, and [grunt-contrib-watch](https://github.com/gruntjs/grunt-contrib-watch) to rebuild when your files change.
 
 ```shell
-npm i grunt-atomizer grunt-contrib-watch -D
+npm i grunt grunt-atomizer grunt-contrib-watch -D
 ```
 
 ## Update the config
@@ -18,53 +18,65 @@ npm i grunt-atomizer grunt-contrib-watch -D
 Then configure your `./Gruntfile.js` with the following tasks.
 
 ```js
-// load the task
-grunt.task.loadNpmTasks('grunt-atomizer');
-grunt.task.loadNpmTasks('grunt-contrib-watch');
-
-// use grunt-contrib-watch to watch for changes and run tasks
-watch: {
-    dev: {
-        options: {
-            livereload: true
+module.exports = function (grunt) {
+    grunt.initConfig({
+        // use grunt-contrib-watch to watch for changes and run tasks
+        watch: {
+            dev: {
+                options: {
+                    livereload: true,
+                },
+                files: ['./src/**/*.html'],
+                tasks: ['atomizer'],
+            },
         },
-        files: [
-            './examples/**/*.html'
-        ],
-        tasks: ['atomizer']
-    }
-},
-atomizer: {
-    options: {
-        // set a context to increase specificity
-        namespace: '#atomic',
-        // pass a base config file
-        configFile: './config/manual-config.js',
-        // augment classNames in the base config file
-        config: {
-            classNames: ['D(b)']
-        }
-        // the final config file used by the tool will be written
-        // in the following file:
-        configOutput: 'tmp/config.json',
-    },
-    files: [
-        {
-            // parse your project's html files to automatically add
-            // found ACSS classes to your config
-            src: ['./src/*.html'],
-            // generate the css in the file below
-            dest: './dist/atomizer.css'
-        }
-    ]
-}
+        atomizer: {
+            // atomizer is a multi-task, so its settings go in a named target
+            dist: {
+                options: {
+                    // augment classNames found in your files
+                    config: {
+                        classNames: ['D(b)'],
+                    },
+                    // the final config used by the tool will be written
+                    // in the following file:
+                    configOutput: 'tmp/config.json',
+                },
+                files: [
+                    {
+                        // parse your project's html files to automatically add
+                        // found ACSS classes to your config
+                        src: ['./src/**/*.html'],
+                        // generate the css in the file below
+                        dest: './dist/atomizer.css',
+                    },
+                ],
+            },
+        },
+    });
 
-grunt.registerTask('dev', ['watch:dev']);
+    // load the tasks
+    grunt.loadNpmTasks('grunt-atomizer');
+    grunt.loadNpmTasks('grunt-contrib-watch');
+
+    // build once, then rebuild on changes
+    grunt.registerTask('dev', ['atomizer', 'watch:dev']);
+};
 ```
+
+More options, such as `configFile` to pass a base config file and `namespace` to increase specificity, are described in the [grunt-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/grunt-atomizer) README.
 
 ## Start your build process
 
-Run your build setup as configured in your project's `./package.json`.
+Add a `dev` script to your `./package.json`.
+
+```json
+"scripts": {
+    "dev": "grunt dev"
+}
+```
+
+Then run it.
 
 ```shell
 npm run dev
@@ -72,7 +84,7 @@ npm run dev
 
 ## Begin using Atomizer
 
-Add the generated PostCSS CSS to your template, then start adding Atomizer classes to your markup.
+Add the generated Atomizer CSS to your template, then start adding Atomizer classes to your markup.
 
 ```html
 <!DOCTYPE html>
