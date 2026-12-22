@@ -7,30 +7,43 @@ title: Gulp
 
 ## Install the package
 
-[gulp-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/gulp-atomizer) is a Gulp plugin for Atomizer. Install the package in your project first:
+[gulp-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/gulp-atomizer) is a [Gulp](https://gulpjs.com/) plugin for Atomizer. Install it in your project, together with Gulp:
 
 ```shell
-npm i gulp-atomizer -D
+npm i gulp gulp-atomizer -D
 ```
 
 ## Update the config
 
-Add the Atomizer plugin to your Gulp config.
+Add the Atomizer tasks to your `./gulpfile.mjs` file. gulp-atomizer writes the CSS to an `atomic.css` file.
 
 ```js
 import gulp from 'gulp';
 import acss from 'gulp-atomizer';
 
-gulp.task('acss', function() {
+export function atomizer() {
     return gulp.src('./*.html')
         .pipe(acss())
         .pipe(gulp.dest('dist'));
+}
+
+// build once, then rebuild on changes
+export const dev = gulp.series(atomizer, function watch() {
+    gulp.watch('./*.html', atomizer);
 });
 ```
 
 ## Start your build process
 
-Run your build setup as configured in your project's `./package.json`.
+Add a `dev` script to your `./package.json`.
+
+```json
+"scripts": {
+    "dev": "gulp dev"
+}
+```
+
+Then run it.
 
 ```shell
 npm run dev
@@ -38,7 +51,7 @@ npm run dev
 
 ## Begin using Atomizer
 
-Add the generated PostCSS CSS to your template, then start adding Atomizer classes to your markup:
+Add the generated Atomizer CSS to your template, then start adding Atomizer classes to your markup:
 
 ```html
 <!DOCTYPE html>
@@ -46,7 +59,7 @@ Add the generated PostCSS CSS to your template, then start adding Atomizer class
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="/dist/main.css" />
+        <link rel="stylesheet" href="/dist/atomic.css" />
     </head>
     <body>
         <h1 class="Fw(b) Fz(2rem)">Welcome!</h1>

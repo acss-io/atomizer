@@ -10,27 +10,30 @@ title: Rollup
 A [Rollup](https://rollupjs.org/) plugin is available as part of the [`atomizer-plugins`](https://github.com/acss-io/atomizer/tree/main/packages/atomizer-plugins) package. Install the package in your project first.
 
 ```shell
-npm i atomizer-plugins -D
+npm i rollup atomizer-plugins -D
 ```
 
 ## Create your Atomizer config
 
-Make sure Atomizer can parse your project files in your `./atomizer.config.js` file.
+Create an `./atomizer.config.mjs` file for your Atomizer [configuration]({% link configuration.md %}), such as custom values and breakpoints.
 
 ```js
-module.exports = {
-    content: [
-        './src/**/*.{html,js}',
-    ],
-}
+export default {
+    custom: {
+        brandColor: '#0280ae',
+    },
+};
 ```
+
+<p class="noteBox info">The plugin finds Atomizer classes in the files that Rollup bundles, so the config needs no <code>content</code> list.</p>
 
 ## Update the config
 
-Then configure your `./rollup.config.js` to include the plugin.
+Then configure your `./rollup.config.mjs` to include the plugin.
 
 ```js
 import { rollup } from 'atomizer-plugins';
+import atomizerConfig from './atomizer.config.mjs';
 
 const atomizer = rollup({
     /* options */
@@ -39,7 +42,10 @@ const atomizer = rollup({
 });
 
 export default {
-    // ... rollup config
+    input: 'src/index.js',
+    output: {
+        file: 'dist/main.js',
+    },
     plugins: [atomizer],
 };
 ```
@@ -48,7 +54,16 @@ Configuration information and examples are available in the [`atomizer-plugins` 
 
 ## Start your build process
 
-Run your build setup as configured in your project's `./package.json`.
+Add `build` and `dev` scripts to your `./package.json`; `dev` rebuilds when your files change.
+
+```json
+"scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w"
+}
+```
+
+Then run it.
 
 ```shell
 npm run dev
@@ -56,7 +71,7 @@ npm run dev
 
 ## Begin using Atomizer
 
-Add the generated Atomizer CSS to your template, then start adding Atomizer classes to your markup.
+Add the generated Atomizer CSS and your bundle to your page.
 
 ```html
 <!DOCTYPE html>
@@ -67,7 +82,13 @@ Add the generated Atomizer CSS to your template, then start adding Atomizer clas
         <link rel="stylesheet" href="/dist/atomizer.css" />
     </head>
     <body>
-        <h1 class="Fw(b) Fz(2rem)">Welcome!</h1>
+        <script src="/dist/main.js"></script>
     </body>
 </html>
+```
+
+Then start adding Atomizer classes to the code that Rollup bundles, such as `./src/index.js`.
+
+```js
+document.body.insertAdjacentHTML('afterbegin', '<h1 class="Fw(b) Fz(2rem) C(brandColor)">Welcome!</h1>');
 ```
