@@ -7,13 +7,11 @@ title: Gulp
 
 ## Install the package
 
-[gulp-atomizer](https://github.com/acss-io/gulp-atomizer) is a [Gulp](https://gulpjs.com/) plugin for Atomizer. Install it in your project, together with Gulp:
+[gulp-atomizer](https://github.com/acss-io/atomizer/tree/main/packages/gulp-atomizer) is a [Gulp](https://gulpjs.com/) plugin for Atomizer. Install it in your project, together with Gulp:
 
 ```shell
 npm i gulp gulp-atomizer -D
 ```
-
-<p class="noteBox info">gulp-atomizer has not been updated since 2017, and <code>npm audit</code> reports advisories in its dependencies. For a new project, consider the <a href="{% link integrations/postcss.md %}">PostCSS</a> integration.</p>
 
 ## Update the config
 
