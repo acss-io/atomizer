@@ -15,60 +15,48 @@ cd my-app
 npm install
 ```
 
-## Install the PostCSS plugin
+## Install the plugin
 
-[Vite](https://vite.dev/) runs [PostCSS](https://vite.dev/guide/features#postcss) on your CSS files, so install the [`postcss-atomizer`](https://github.com/acss-io/atomizer/tree/main/packages/postcss-atomizer) plugin.
+A [Vite](https://vite.dev/) plugin is available as part of the [`atomizer-plugins`](https://github.com/acss-io/atomizer/tree/main/packages/atomizer-plugins) package (version 2.1 or later).
 
 ```shell
-npm i postcss-atomizer -D
+npm i atomizer-plugins -D
 ```
-
-<p class="noteBox info">The <a href="https://github.com/acss-io/atomizer/tree/main/packages/atomizer-plugins"><code>atomizer-plugins</code></a> package also has a Vite plugin, but it writes its CSS file outside of Vite's build, so a production build can't bundle or reference it reliably. The PostCSS plugin hands the CSS to Vite, which works the same in development and production.</p>
 
 ## Create your Atomizer config
 
-Create an `./atomizer.config.cjs` config file so that Atomizer can find your source files.
+Create an `./atomizer.config.js` config file for your customizations, such as [breakpoints and custom values]({% link configuration.md %}).
 
 ```js
-module.exports = {
-    content: [
-        './index.html',
-        './src/**/*.{vue,js,ts,jsx,tsx}',
-    ],
-}
-```
-
-<p class="noteBox info">New Vite projects set <code>"type": "module"</code> in their <code>package.json</code>, so the Atomizer config uses the <code>.cjs</code> extension to stay a CommonJS file.</p>
-
-## Create the PostCSS config
-
-Create the `./postcss.config.js` file to add the Atomizer plugin.
-
-```js
-import atomizer from 'postcss-atomizer';
-
 export default {
-    plugins: [
-        atomizer({
-            config: './atomizer.config.cjs',
-        }),
-    ],
+    custom: {
+        brand: '#646cff',
+    },
 };
 ```
 
-## Create the Atomizer CSS file
+<p class="noteBox info">The plugin finds classes in the files Vite processes: <code>index.html</code> and every module your app imports. You don't need a <code>content</code> list.</p>
 
-Create an `./src/atomizer.css` file. The plugin replaces the `@atomizer` rule with the generated CSS.
+## Create the Vite config
 
-```css
-@atomizer;
-```
-
-Then import it in your entry file, `./src/main.js` in a new project.
+Create the `./vite.config.js` file to add the Atomizer plugin. The `asset` option tells the plugin to emit the CSS as part of Vite's build, as `atomizer.css` in the output directory.
 
 ```js
-import './atomizer.css';
+import { defineConfig } from 'vite';
+import { vite as atomizer } from 'atomizer-plugins';
+import atomizerConfig from './atomizer.config.js';
+
+export default defineConfig({
+    plugins: [
+        atomizer({
+            config: atomizerConfig,
+            asset: 'atomizer.css',
+        }),
+    ],
+});
 ```
+
+Vite adds `<link rel="stylesheet" href="/atomizer.css">` to your `index.html` for you, in development and in production builds, so you don't need to link the file yourself.
 
 ## Start your build process
 
@@ -78,10 +66,14 @@ Run your build setup as configured in your project's `./package.json`.
 npm run dev
 ```
 
+In development, the stylesheet updates in place as you add classes. `npm run build` writes `dist/atomizer.css` with every class found in the build.
+
 ## Begin using Atomizer
 
 Start adding Atomizer classes to your code base, an example `./index.html` file.
 
 ```html
-<h1 class="Fw(b) Fz(2rem) C(red)">Welcome!</h1>
+<h1 class="Fw(b) Fz(2rem) C(brand)">Welcome!</h1>
 ```
+
+<p class="noteBox info">Prefer PostCSS? The <a href="{% link integrations/postcss.md %}">PostCSS plugin</a> works with Vite too: Vite runs it on your CSS files.</p>
