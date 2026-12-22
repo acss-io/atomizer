@@ -11,7 +11,7 @@ module.exports = (options = {}) => {
     };
     return {
         postcssPlugin: 'postcss-atomizer',
-        Root(root, { result }) {
+        Root(root, { result, postcss }) {
             root.walkAtRules('atomizer', (atRule) => {
                 const config = getConfig(finalOptions.config);
                 const files = findFiles(config.content);
@@ -27,7 +27,10 @@ module.exports = (options = {}) => {
                     });
                 }
 
-                atRule.replaceWith(buildAtomicCss(files, config, finalOptions));
+                // parse with `from` so the new nodes point at the source file;
+                // Vite warns about nodes without it
+                const css = buildAtomicCss(files, config, finalOptions);
+                atRule.replaceWith(postcss.parse(css, { from: result.opts.from }));
             });
         },
     };

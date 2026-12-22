@@ -25,7 +25,7 @@
         "test": "jest ."
     },
     "dependencies": {
-        "atomizer": "^3.18.2"
+        "atomizer": "^3.31.0"
     },
     "peerDependencies": {
         "postcss": "^8.3.0"
