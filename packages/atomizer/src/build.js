@@ -41,12 +41,26 @@ module.exports.getConfig = function (configFile) {
             console.error(`Configuration file ${chalk.cyan(configFile)} not found.`);
             return config;
         }
-        config = require(path.resolve(configFile));
+        config = loadConfig(path.resolve(configFile));
     } else if (fs.existsSync(defaultConfigPath)) {
-        config = require(defaultConfigPath);
+        config = loadConfig(defaultConfigPath);
     }
     return config;
 };
+
+/**
+ * Loads a config file. An ES module (or a transpiled one) comes back from
+ * require() as a namespace, so its default export is the config.
+ * @param {string} file Absolute path of the config file
+ * @returns {import('atomizer').AtomizerConfig} The config object
+ */
+function loadConfig(file) {
+    const config = require(file);
+    if (config && config.__esModule && typeof config.default !== 'undefined') {
+        return config.default;
+    }
+    return config;
+}
 
 // Options that can be set in the config file as well as on the command line
 // (#494). A value given on the command line wins.
