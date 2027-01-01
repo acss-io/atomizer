@@ -29,7 +29,7 @@
     "scripts": {
         "lint": "eslint --ext .js .",
         "lint:fix": "eslint --ext .js . --fix",
-        "test": "grunt test"
+        "test": "grunt clean atomizer && mocha test/atomizer_test.js && grunt clean"
     },
     "dependencies": {
         "atomizer": "^3.31.0",
