@@ -485,7 +485,7 @@ Atomizer.prototype.getCss = function (config, options) {
     const jss = {};
     const isStrict = this.strict;
     const isVerbose = this.verbose;
-    let content = '';
+    let content;
     let breakPoints;
 
     options = Object.assign(

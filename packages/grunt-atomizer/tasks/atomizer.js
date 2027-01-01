@@ -83,7 +83,7 @@ module.exports = function (grunt) {
         }
 
         this.files.forEach(function (f) {
-            let config = {};
+            let config;
             let contentLength = 0;
 
             if (f.src) {
