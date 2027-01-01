@@ -39,7 +39,7 @@
         "chalk": "^4.0.0",
         "chokidar": "^3.5.3",
         "commander": "^11.1.0",
-        "glob": "^14.0.6",
+        "glob": "^15.0.19",
         "lodash": "^4.18.1",
         "minimatch": "^11.0.21",
         "xregexp": "^5.1.2"
