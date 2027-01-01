@@ -84,7 +84,7 @@
         "file-saver": "^2.0.5",
         "fluxible": "^1.4.2",
         "fluxible-addons-react": "^1.2.0",
-        "glob": "^14.0.6",
+        "glob": "^15.0.19",
         "grunt": "^1.5.3",
         "grunt-cli": "^1.5.0",
         "grunt-contrib-clean": "^2.0.0",
