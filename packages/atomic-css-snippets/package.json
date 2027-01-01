@@ -16,7 +16,7 @@
     },
     "scripts": {
         "build": "node scripts/generate-snippets.js > snippets.json",
-        "deploy": "vsce publish --no-dependencies",
+        "deploy": "vsce publish --no-dependencies --oidc --skip-duplicate",
         "package": "vsce package --no-dependencies"
     },
     "engines": {
