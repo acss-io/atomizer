@@ -6,6 +6,12 @@ updates:
           interval: monthly
           time: '13:00'
       open-pull-requests-limit: 10
+      # chalk 6 and commander 15 need Node 22. Remove this once Node 20 support is dropped
+      ignore:
+          - dependency-name: chalk
+            update-types: ['version-update:semver-major']
+          - dependency-name: commander
+            update-types: ['version-update:semver-major']
       groups:
           babel-updates:
               patterns:
@@ -16,6 +22,12 @@ updates:
       schedule:
           interval: monthly
       open-pull-requests-limit: 10
+      # chalk 6 and commander 15 need Node 22. Remove this once Node 20 support is dropped
+      ignore:
+          - dependency-name: chalk
+            update-types: ['version-update:semver-major']
+          - dependency-name: commander
+            update-types: ['version-update:semver-major']
     # grunt-atomizer
     - package-ecosystem: npm
       directory: '/packages/grunt-atomizer'
