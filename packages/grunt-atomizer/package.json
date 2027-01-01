@@ -35,6 +35,10 @@
         "atomizer": "^3.31.0",
         "lodash": "^4.18.1"
     },
+    "devDependencies": {
+        "grunt": "^1.5.3",
+        "grunt-contrib-clean": "^2.0.0"
+    },
     "peerDependencies": {
         "grunt": "^1.0.0"
     },

@@ -4,10 +4,7 @@
  */
 
 module.exports = function (grunt) {
-    require('load-grunt-tasks')(grunt, {
-        config: '../../package.json',
-        requireResolution: true,
-    });
+    grunt.loadNpmTasks('grunt-contrib-clean');
 
     grunt.initConfig({
         // Before generating any new files, remove any previously-created files.
