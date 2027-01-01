@@ -49,7 +49,7 @@ The directory structure is as follows:
 
 To render the examples, execute `npm run examples`. This will run atomizer on the example html files, setup a simple dev server and open the examples page in your default browser.
 
-Modifying the html will automatically run atomizer and live reload the page. Happy editing!
+Modifying the html will live reload the page. If you add or change atomic classes, run `npm run atomizer:examples` in another terminal to update the css. Happy editing!
 
 ### Building
 
