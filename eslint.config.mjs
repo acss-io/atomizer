@@ -1,8 +1,7 @@
-import babelParser from '@babel/eslint-parser';
+import react from '@eslint-react/eslint-plugin';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier/flat';
-import react from 'eslint-plugin-react';
 import globals from 'globals';
 
 export default defineConfig([
@@ -24,7 +23,12 @@ export default defineConfig([
     ]),
     {
         files: ['**/*.{js,cjs,mjs,jsx}'],
-        extends: [js.configs.recommended, react.configs.flat.recommended, react.configs.flat['jsx-runtime'], prettier],
+        extends: [
+            js.configs.recommended,
+            react.configs.recommended,
+            react.configs['disable-naming-convention'],
+            prettier,
+        ],
         languageOptions: {
             ecmaVersion: 'latest',
             globals: {
@@ -34,12 +38,10 @@ export default defineConfig([
                 ...globals.mocha,
                 ...globals.node,
             },
-            parser: babelParser,
             parserOptions: {
-                babelOptions: {
-                    presets: ['@babel/preset-react'],
+                ecmaFeatures: {
+                    jsx: true,
                 },
-                requireConfigFile: false,
             },
             sourceType: 'module',
         },
@@ -57,16 +59,10 @@ export default defineConfig([
             'prefer-const': 2,
             'prefer-rest-params': 2,
             'prefer-template': 2,
-            'react/prop-types': 'off',
-            'react/jsx-uses-react': 'off',
-            'react/react-in-jsx-scope': 'off',
             'rest-spread-spacing': 2,
+            '@eslint-react/dom-no-unknown-property': 2,
+            '@eslint-react/dom-no-unsafe-target-blank': 2,
             semi: [2, 'always'],
-        },
-        settings: {
-            react: {
-                version: 'detect',
-            },
         },
     },
 ]);

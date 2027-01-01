@@ -12,7 +12,6 @@ JSS.flattenSelectors = function (newJss /*:Jss*/, jss /*:Jss*/, parent /*:string
     let selector;
 
     parent = parent || '';
-    selector = parent;
 
     for (const rule in jss) {
         props = jss[rule];
@@ -128,7 +127,7 @@ JSS.extractedToStylesheet = function (extracted /*:Extracted*/) /*:Stylesheet*/ 
 // transforms jss to css
 JSS.jssToCss = function (jss /*:Jss*/, options /*:Options*/) {
     let css = [];
-    let extracted /*:Extracted*/ = undefined;
+    let extracted; /*:Extracted*/
     const tab =
         (options && options.tabWidth && utils.repeatString(' ', parseInt(options.tabWidth, 10))) ||
         utils.repeatString(' ', 2);
