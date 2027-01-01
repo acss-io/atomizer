@@ -104,6 +104,12 @@ npm run examples
 
 This will run atomizer on the example files and setup a static dev server to review the changes in your browser.
 
+### Releasing
+
+Releases are automated with [changesets](https://github.com/changesets/changesets). Run `npx changeset` in your pull request to describe a change that should be released. Once it is merged, CI opens a "[ci] publish" pull request, and merging that one publishes the packages to npm.
+
+CI also publishes the [Atomic CSS Snippets](https://marketplace.visualstudio.com/items?itemName=acss-io.atomic-css-snippets) VS Code extension when its version changes. Maintainers can manage the extension, its members and its trusted publishing policy on the [`acss-io` publisher page](https://marketplace.visualstudio.com/manage/publishers/acss-io) (requires access).
+
 ## Technical Details
 
 ### Quick CSS Glossary
