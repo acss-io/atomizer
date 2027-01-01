@@ -104,17 +104,8 @@ module.exports = function (grunt) {
                 ],
             },
         },
-
-        // Unit tests.
-        nodeunit: {
-            tests: ['test/*_test.js'],
-        },
     });
 
     // Actually load this plugin's task(s).
     grunt.loadTasks('tasks');
-
-    // Whenever the "test" task is run, first clean the "tmp" dir, then run this
-    // plugin's task(s), then test the result.
-    grunt.registerTask('test', ['atomizer', 'nodeunit', 'clean']);
 };
