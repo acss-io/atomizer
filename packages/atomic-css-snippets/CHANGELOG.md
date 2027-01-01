@@ -1,5 +1,11 @@
 # atomic-css-snippets
 
+## 1.0.13
+
+### Patch Changes
+
+- 32548b8: fix: show `<value>` in the aspect ratio snippet (`Ar`), from atomizer@3.31.2
+
 ## 1.0.12
 
 ### Patch Changes
