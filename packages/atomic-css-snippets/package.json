@@ -6,8 +6,8 @@
     "license": "MIT",
     "publisher": "acss-io",
     "devDependencies": {
-        "atomizer": "^3.30.0",
-        "vsce": "^2.10.0"
+        "@vscode/vsce": "^4.1.1",
+        "atomizer": "^3.30.0"
     },
     "repository": {
         "directory": "packages/atomic-css-snippets",

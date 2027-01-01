@@ -74,7 +74,6 @@
         "browserslist": "^4.22.2",
         "chai": "^4.3.9",
         "concurrently": "^10.1.0",
-        "coveralls": "^3.1.1",
         "cssnano": "^7.1.9",
         "escape-string-regexp": "^5.0.0",
         "eslint": "^8.56.0",
@@ -148,5 +147,11 @@
     },
     "dependencies": {
         "commander": "^11.1.0"
+    },
+    "overrides": {
+        "svgo": {
+            "css-select": "^7.0.0",
+            "css-what": "^8.1.0"
+        }
     }
 }
