@@ -28,6 +28,16 @@ jobs:
               run: npm run build
             - name: Test code
               run: npm run test
+            - name: Setup Ruby
+              uses: ruby/setup-ruby@v1
+              with:
+                  ruby-version: '3.3'
+                  bundler-cache: true
+                  working-directory: ./docs
+            # catches errors such as broken docs links before the site is deployed
+            - name: Build docs site
+              run: bundle exec jekyll build
+              working-directory: ./docs
     publish:
         runs-on: ubuntu-latest
         needs: [test]
