@@ -53,7 +53,7 @@ Modifying the html will live reload the page. If you add or change atomic classe
 
 ### Building
 
-Running `npm run build` from the repository root will execute `grunt` to build atomizer and run the `build` run script of any package that defines it.
+Running `npm run build` from the repository root will build the website assets and run the `build` run script of any package that defines it.
 
 ### Linting
 
@@ -83,7 +83,7 @@ Local website development uses Docker to run a Jekyll container. To get setup, [
 npm run dev
 ```
 
-This will start Grunt to watch for asset changes and execute Jekyll to run the server. Jekyll will watch for any file changes and automatically reload the browser after saving.
+This will watch for asset changes and execute Jekyll to run the server. Jekyll will watch for any file changes and automatically reload the browser after saving.
 
 Once the server is started open `http://localhost:4000` to see the website locally.
 

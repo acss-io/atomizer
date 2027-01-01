@@ -17,6 +17,6 @@ Location: Sausalito, California (USA)
 
 /* SITE */
 
-Components: Normalize, Atomizer, Grunt
+Components: Normalize, Atomizer
 
 Software: Sublime, WebStorm
