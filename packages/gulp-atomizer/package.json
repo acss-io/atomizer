@@ -1,6 +1,7 @@
 {
     "name": "gulp-atomizer",
     "version": "4.0.0",
+    "private": true,
     "description": "Gulp plugin for Atomizer",
     "main": "index.js",
     "files": [
