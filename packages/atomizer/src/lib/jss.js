@@ -1,4 +1,3 @@
-/* eslint-disable no-useless-escape */
 'use strict';
 /**
  * Utility functions to handle JSS objects (JS literal objects with similar CSS structure)

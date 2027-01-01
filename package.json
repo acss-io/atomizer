@@ -31,7 +31,7 @@
         "examples": "npm run atomizer:examples && vite examples --open",
         "format": "prettier . --check",
         "format:fix": "prettier . --write",
-        "lint": "eslint --ext .js,jsx .",
+        "lint": "eslint .",
         "postcss": "postcss app/assets/css/main.css -o docs/assets/css/main.css",
         "postbuild:docs": "npm run build:index",
         "predev": "npm run build:index",
@@ -63,6 +63,7 @@
         "@codemirror/language": "^6.13.1",
         "@codemirror/state": "^6.7.6",
         "@codemirror/view": "^6.44.3",
+        "@eslint/js": "^9.39.5",
         "@lezer/highlight": "^1.2.5",
         "@types/core-js": "^2.5.8",
         "@types/jest": "^30.0.0",
@@ -75,7 +76,7 @@
         "concurrently": "^10.1.0",
         "cssnano": "^7.1.9",
         "escape-string-regexp": "^5.0.0",
-        "eslint": "^8.56.0",
+        "eslint": "^9.39.5",
         "eslint-config-prettier": "^10.0.2",
         "eslint-plugin-mocha": "^10.4.3",
         "eslint-plugin-react": "^7.30.1",
@@ -83,6 +84,7 @@
         "fluxible": "^1.4.2",
         "fluxible-addons-react": "^1.2.0",
         "glob": "^15.0.20",
+        "globals": "^16.5.0",
         "husky": "^9.0.11",
         "jest": "^30.5.2",
         "jszip": "^3.10.0",
@@ -131,7 +133,7 @@
         "trailingComma": "es5"
     },
     "lint-staged": {
-        "*.{js,jsx}": [
+        "*.{js,jsx,mjs}": [
             "npm run lint -- --fix"
         ],
         "**/*.*": [

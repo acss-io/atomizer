@@ -1,4 +1,3 @@
-/* eslint-disable no-useless-escape*/
 'use strict';
 
 const JSS = require('../../src/lib/jss');
