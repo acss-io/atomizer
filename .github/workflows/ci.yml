@@ -71,7 +71,10 @@ jobs:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   # npm authenticates through trusted publishing; no NPM_TOKEN
             # authenticates through trusted publishing; no VSCE_PAT. Skips a version that is already published
+            # While changesets are pending, the step above bumps the versions in this checkout for the "[ci] publish" PR.
+            # Skip then, so the extension is only published once that PR is merged
             - name: Publish VSCode extension
+              if: steps.changesets.outputs.hasChangesets == 'false'
               run: |
                   npm run package -w atomic-css-snippets
                   npm run deploy -w atomic-css-snippets
