@@ -1,5 +1,12 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
+    "git": {
+        "deploymentEnabled": {
+            "main": false,
+            "changeset-release/main": false,
+            "dependabot/**": false
+        }
+    },
     "rewrites": [
         { "source": "/atomizer/", "destination": "/index.html" },
         { "source": "/atomizer/:path*", "destination": "/:path*" }
