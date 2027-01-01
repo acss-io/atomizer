@@ -11,11 +11,11 @@
 process.title = 'atomizer';
 
 var chalk = require('chalk');
-var chokidar = require('chokidar');
 var fs = require('fs');
 var program = require('commander');
 var empty = require('lodash/isEmpty');
 var { buildAtomicCss, getConfig, findFiles } = require('../src/build');
+var { getWatchOptions } = require('../src/watch');
 
 function collect(val, memo) {
     memo.push(val);
@@ -117,17 +117,21 @@ if (programOpts.watch === true || programOpts.watch.length) {
         runAtomizer(filesToParse, config, programOpts, function () {});
     } else {
         var buildTriggerState = { files: {} };
-        var watcher = chokidar.watch(filesToWatch);
-        watcher.on('add', function (path) {
-            buildTriggerState.files[path] = true;
-        });
-        watcher.on('unlink', function (path) {
-            delete buildTriggerState.files[path];
-        });
-        watcher.on('ready', function () {
-            triggerBuild(buildTriggerState);
-            watcher.on('all', function (n, p) {
+        var { paths, ignored } = getWatchOptions(filesToWatch);
+        // chokidar is an ES module, which not every supported version of Node.js can `require`
+        import('chokidar').then(function (chokidar) {
+            var watcher = chokidar.watch(paths, { ignored });
+            watcher.on('add', function (path) {
+                buildTriggerState.files[path] = true;
+            });
+            watcher.on('unlink', function (path) {
+                delete buildTriggerState.files[path];
+            });
+            watcher.on('ready', function () {
                 triggerBuild(buildTriggerState);
+                watcher.on('all', function () {
+                    triggerBuild(buildTriggerState);
+                });
             });
         });
     }
