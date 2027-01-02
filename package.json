@@ -100,7 +100,7 @@
         "rollup": "^4.71.1",
         "shelljs": "^0.10.0",
         "stealthy-require": "^1.1.1",
-        "ts-jest": "^29.2.5",
+        "ts-jest": "^29.4.16",
         "typescript": "^6.0.3",
         "vite": "^7.3.8",
         "webpack": "^5.98.0",
