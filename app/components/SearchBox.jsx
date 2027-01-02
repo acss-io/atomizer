@@ -3,38 +3,30 @@
  * Copyrights licensed under the New BSD License. See the accompanying LICENSE file for terms.
  */
 
-import { useEffect, useRef } from 'react';
-import { connectToStores } from 'fluxible-addons-react';
-import SearchAction from '../actions/searchReference';
-import ReferenceStore from '../stores/ReferenceStore';
+import { useRef } from 'react';
 
-let throttle = false;
+const SearchBox = ({ onSearch }) => {
+    const timer = useRef(null);
 
-const SearchBox = ({ executeAction, store }) => {
-    const textInput = useRef(null);
+    const search = (query) => {
+        clearTimeout(timer.current);
+        // ignore a query that is only spaces
+        if (query === '' || query.trim() !== '') {
+            onSearch(query);
+        }
+    };
+
     const onKeyDown = (e) => {
-        if (e.key === 'Enter' || e.keyCode === 13) {
-            if (throttle) {
-                clearTimeout(throttle);
-                throttle = false;
-            }
-            executeAction(SearchAction, e.target.value);
+        if (e.key === 'Enter') {
+            search(e.target.value);
         }
     };
 
-    const onQueryChange = () => {
-        if (throttle) {
-            clearTimeout(throttle);
-        }
-        throttle = setTimeout(() => {
-            executeAction(SearchAction, textInput.current.value);
-            throttle = false;
-        }, 500);
+    const onQueryChange = (e) => {
+        const { value } = e.target;
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => search(value), 500);
     };
-
-    useEffect(() => {
-        textInput.current.value = store.currentQuery;
-    }, [store.currentQuery]);
 
     return (
         <div id="search-section">
@@ -43,7 +35,6 @@ const SearchBox = ({ executeAction, store }) => {
             </h2>
             <input
                 id="searchbox"
-                ref={textInput}
                 type="search"
                 role="search"
                 className="W(100%) P(10px) Fz(20px) C(brandColor)"
@@ -58,7 +49,4 @@ const SearchBox = ({ executeAction, store }) => {
     );
 };
 
-export default connectToStores(SearchBox, [ReferenceStore], (context) => ({
-    executeAction: context.executeAction,
-    store: context.getStore(ReferenceStore).getState(),
-}));
+export default SearchBox;
