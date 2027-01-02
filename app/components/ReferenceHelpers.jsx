@@ -5,46 +5,17 @@
 
 import Rules from 'atomizer/src/helpers';
 import escapeStringRegexp from 'escape-string-regexp';
-import { connectToStores } from 'fluxible-addons-react';
-import ReferenceStore from '../stores/ReferenceStore';
 
-function hasClassUsingMatcher(matcher, classnames) {
-    let value;
-    for (let i = 0, iLen = classnames.length; iLen; i++) {
-        value = classnames[i];
-        if (value.indexOf(matcher) === 0) {
-            return true;
-        }
-    }
-    return false;
-}
-
-const ReferenceHelpers = ({ store }) => {
+const ReferenceHelpers = ({ query }) => {
     let searchRE = false;
-    if (store.currentQuery) {
-        const escapedString = escapeStringRegexp(store.currentQuery);
+    if (query) {
+        const escapedString = escapeStringRegexp(query);
         searchRE = new RegExp(escapedString, 'i');
-    }
-    let customConfig = store.customConfigObj;
-    const hasConfig = !!customConfig;
-
-    if (!hasConfig) {
-        customConfig = {};
     }
 
     const items = Rules.map(function (recipe) {
-        const searching = !!store.currentQuery;
-        let usingClass = false;
+        const searching = !!query;
         let searchMatches = null;
-
-        if (customConfig.classNames && customConfig.classNames.length) {
-            usingClass = hasClassUsingMatcher(recipe.matcher, customConfig.classNames);
-        }
-
-        // If config is provided, filter any rules not used in config
-        if (hasConfig && !usingClass) {
-            return;
-        }
 
         if (searching) {
             searchMatches = recipe.name.search(searchRE) > -1 || recipe.matcher.search(searchRE) > -1;
@@ -72,6 +43,4 @@ const ReferenceHelpers = ({ store }) => {
     return <div>{items}</div>;
 };
 
-export default connectToStores(ReferenceHelpers, [ReferenceStore], (context) => ({
-    store: context.getStore(ReferenceStore).getState(),
-}));
+export default ReferenceHelpers;
