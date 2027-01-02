@@ -74,7 +74,7 @@
         "browserslist": "^4.22.2",
         "chai": "^6.3.0",
         "concurrently": "^10.1.0",
-        "cssnano": "^7.1.9",
+        "cssnano": "^10.3.0",
         "escape-string-regexp": "^5.0.0",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.0.2",
