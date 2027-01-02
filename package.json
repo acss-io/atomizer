@@ -83,7 +83,7 @@
         "fluxible": "^1.4.2",
         "fluxible-addons-react": "^1.2.0",
         "glob": "^15.0.20",
-        "globals": "^16.5.0",
+        "globals": "^17.15.1",
         "husky": "^9.0.11",
         "jest": "^30.5.2",
         "jszip": "^3.10.0",
