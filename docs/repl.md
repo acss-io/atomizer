@@ -5,13 +5,13 @@ section: repl
 title: Hello world - REPL
 ---
 
-<div class="Bgc(#383838)">
+<div class="Bgc(--color-brand-code-bg)">
     <div class="D(f) Ai(c) Jc(sb) Mx(a)--sm Maw(1280px)--sm W(90%)--sm W(a)--sm Pstart(10px) Pstart(0)--lg">
-        <h1 class="D(n)--xs M(0) Mb(-3px) Lh(0) Fz(16px) C(#eee)">Hello world</h1>
+        <h1 class="D(n)--xs M(0) Mb(-3px) Lh(0) Fz(16px) C(#fff)">Hello world</h1>
         {% include search.html %}
         <ul class="D(f) M(0)">
             <li class="Mend(20px)--sm">
-                <button id="fullscreen" class="D(f) Ai(c) Jc(sb) Pt(10px) Pb(10px) Bg(n) Bd(n) C(#ccc) C(#fff):h Cur(p) Fz(14px)" title="Toggle fullscreen mode">
+                <button id="fullscreen" class="D(f) Ai(c) Jc(sb) Pt(10px) Pb(10px) Bg(n) Bd(n) C(--color-brand-muted) C(#fff):h Cur(p) Fz(14px)" title="Toggle fullscreen mode">
                     <svg class="D(b) fs-on_D(n)" viewBox="0 0 24 24" width="20" height="20">
                         <path fill="currentColor" d="M5,5H10V7H7V10H5V5M14,5H19V10H17V7H14V5M17,14H19V19H14V17H17V14M10,17V19H5V14H7V17H10Z"></path>
                     </svg>
@@ -22,7 +22,7 @@ title: Hello world - REPL
                 </button>
             </li>
             <li>
-                <button id="save" class="D(f) Ai(c) Pt(10px) Pb(10px) Bg(n) Bd(n) C(#ccc) C(#fff):h Cur(p) Fz(14px)" title="Download zip file">
+                <button id="save" class="D(f) Ai(c) Pt(10px) Pb(10px) Bg(n) Bd(n) C(--color-brand-muted) C(#fff):h Cur(p) Fz(14px)" title="Download zip file">
                     <svg viewBox="0 0 24 24" width="20" height="20">
                         <path fill="currentColor" d="M2 12H4V17H20V12H22V17C22 18.11 21.11 19 20 19H4C2.9 19 2 18.11 2 17V12M12 15L17.55 9.54L16.13 8.13L13 11.25V2H11V11.25L7.88 8.13L6.46 9.55L12 15Z"></path>
                     </svg>
@@ -36,7 +36,7 @@ title: Hello world - REPL
 <div class="D(f) Fxf(c) W(100%) H(90vh) Fz(14px)">
     <div class="D(f) H(39vh)">
         <div class="Fxb(0%) Fxg(1) Fxs(1) Pos(r) Ovx(s)">
-            <h2 class="Pos(a) T(5px) End(10px) Z(2) M(0px) Px(10px) Py(0px) Fz(14px) Bgc(#383838) C(#ccc)">html</h2>
+            <h2 class="Pos(a) T(5px) End(10px) Z(2) M(0px) Px(10px) Py(0px) Fz(13px) Bdrs(--radius-sm) Bgc(--color-brand-code-bg) C(--color-brand-muted)">html</h2>
             <textarea id="markup">
 &lt;!-- Edit the HTML markup here. --&gt;
 <div class="W(30%)--sm Mx(a) Mt(3rem) P(20px) Bg(#0280ae) C(#fff) Bdrs(15px) Ff(arial)">
@@ -48,9 +48,9 @@ title: Hello world - REPL
             </textarea>
         </div>
 
-        <div class="D(n)--xs Fxb(0%) Fxg(1) Fxs(1) Pos(r) BdStart Bdc(#1a1821)">
-            <h2 class="Pos(a) T(5px) End(10px) Z(2) M(0px) Px(10px) Py(0px) Fz(14px) Bgc(#383838) C(#ccc)">
-                <a href="{% link configuration.md %}" target="_blank">
+        <div class="D(n)--xs Fxb(0%) Fxg(1) Fxs(1) Pos(r) BdStart Bdc(--color-brand-code-bg)">
+            <h2 class="Pos(a) T(5px) End(10px) Z(2) M(0px) Px(10px) Py(0px) Fz(13px) Bdrs(--radius-sm) Bgc(--color-brand-code-bg) C(--color-brand-muted)">
+                <a href="{% link configuration.md %}" class="C(--color-brand-muted)" target="_blank">
                     config
                     <svg class="W(14px) H(14px) Va(m)" viewBox="0 0 24 24">
                         <path fill="currentColor" d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
@@ -71,8 +71,8 @@ title: Hello world - REPL
             }
             </textarea>
         </div>
-        <div class="D(n)--xs Fxb(0%) Fxg(1) Fxs(1) Pos(r) BdStart Bdc(#1a1821)">
-            <h2 class="Pos(a) T(5px) End(10px) Z(2) M(0px) Px(10px) Py(0px) Fz(14px) Bgc(#383838) C(#ccc)">css</h2>
+        <div class="D(n)--xs Fxb(0%) Fxg(1) Fxs(1) Pos(r) BdStart Bdc(--color-brand-code-bg)">
+            <h2 class="Pos(a) T(5px) End(10px) Z(2) M(0px) Px(10px) Py(0px) Fz(13px) Bdrs(--radius-sm) Bgc(--color-brand-code-bg) C(--color-brand-muted)">css</h2>
             <textarea id="css"></textarea>
         </div>
     </div>

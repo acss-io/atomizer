@@ -37,7 +37,7 @@ const SearchBox = ({ onSearch }) => {
                 id="searchbox"
                 type="search"
                 role="search"
-                className="W(100%) P(10px) Fz(20px) C(brandColor)"
+                className="W(100%) Px(16px) Py(10px) Fz(18px)"
                 size="50"
                 placeholder="Type classname or CSS declaration here..."
                 title="Type classname or CSS declaration here..."

@@ -18,6 +18,52 @@
     margin-bottom: -60px;
 }
 
+/* splash ========================================================== */
+
+/**
+ * Triangles from the logo, drawn as 60 degree wedges. Each one is 240px wide and 208px tall, and
+ * they tile along the left and right edges. They only show when there is room beside the text.
+ */
+@media screen and (min-width: 1000px) {
+    #splash {
+        background-image:
+            conic-gradient(from 150deg at 50% 0, #0280ae 60deg, transparent 0),
+            conic-gradient(from -30deg at 50% 100%, #0b5c78 60deg, transparent 0),
+            conic-gradient(from 150deg at 50% 0, #0a4a61 60deg, transparent 0),
+            conic-gradient(from -30deg at 50% 100%, #67b3ce 60deg, transparent 0),
+            conic-gradient(from 150deg at 50% 0, #0280ae 60deg, transparent 0),
+            conic-gradient(from 150deg at 50% 0, #0a4a61 60deg, transparent 0);
+        background-position:
+            -120px 100%,
+            0 100%,
+            -60px calc(100% - 208px),
+            calc(100% + 120px) 100%,
+            100% 100%,
+            calc(100% + 60px) calc(100% - 208px);
+        background-repeat: no-repeat;
+        background-size: 240px 208px;
+    }
+}
+
+#splash code {
+    background: var(--color-brand-code-bg);
+    color: var(--color-brand-code-text);
+}
+
+/* docs headings ==================================================== */
+
+.docs #main h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin: 2.2em 0 0.7em;
+}
+
+.docs #main h3 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin: 2em 0 0.6em;
+}
+
 /* mouseover effect on links inside HEADER ========================== */
 
 #header li a:before {
@@ -52,10 +98,10 @@
     top: auto;
     right: 0;
     bottom: -14px;
-    height: 5px;
+    height: 3px;
     margin: 0;
     padding: 0;
-    background: #fff;
+    background: var(--color-brand-mark);
     border-radius: 0;
     opacity: 1;
 }
@@ -66,51 +112,67 @@ li.selected a {
 
 /* Menu Styles ==================================================== */
 
+#nav li a {
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+#nav li:hover a {
+    color: var(--color-emphasis);
+}
+
 #nav li:hover a:after,
 #nav li.selected a:after {
+    background: var(--color-border-light);
+    bottom: 0;
     content: '';
     position: absolute;
-    width: 1px;
-    top: 0;
-    bottom: 0;
-    background: var(--color-border-light);
-}
-
-#nav li:hover a,
-#nav li.selected a {
-    color: var(--color-blue-3);
-}
-
-#nav li:hover a:after,
-#nav li.selected a:after {
     right: -1px;
+    top: 0;
+    width: 3px;
 }
 
 #nav li.selected a {
-    font-weight: 500;
+    color: var(--color-link);
+    font-weight: 600;
 }
 
 #nav li.selected a:after {
-    background: var(--color-blue-1);
+    background: var(--color-link);
+    border-radius: 3px;
 }
 
 /* Table of Contents =============================================== */
 
+#toc summary,
+#toc-details summary {
+    color: var(--color-headers);
+    font-size: 14px;
+    font-weight: 600;
+}
+
 #toc ul {
-    list-style-type: disc;
-    margin: 0.5em 0 0 1em;
+    list-style-type: none;
+    margin: 0.5em 0 0;
     padding: 0;
 }
 
 #toc li {
+    font-size: 14px;
     line-height: initial;
-    padding: 5px 0 5px 0;
+    padding: 5px 0;
 }
 
 #toc li ul {
-    list-style-type: disc;
-    margin-top: 5px;
-    margin-left: 15px;
+    margin: 5px 0 0 14px;
+}
+
+#toc a {
+    color: var(--color-muted);
+}
+
+#toc a:hover {
+    color: var(--color-link);
 }
 
 /* Home Navigation Menu ============================================= */
@@ -121,8 +183,9 @@ li.selected a {
  */
 
 .nav-on nav {
-    background: #fff;
-    border-radius: 5px;
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
     display: block !important;
     padding: 0 20px;
     position: absolute;
@@ -135,47 +198,40 @@ li.selected a {
     margin: 15px 0 15px 0;
 }
 .nav-on nav a {
-    color: var(--color-blue-1);
+    color: var(--color-link);
 }
 
 /* info/warning/important/success boxes ============================= */
 
 .noteBox {
-    padding: 7px 20px;
-    border-radius: 2px;
-    border-style: solid;
-    border-width: 0 0 0 7px;
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+}
+
+.noteBox a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .noteBox code {
     background: none;
-    border: none;
-}
-
-.noteBox strong {
-    font-weight: bold;
+    padding: 0;
 }
 
 .important {
     background: var(--notebox-important-bg);
-    border-color: var(--notebox-important-bd);
 }
 
 .info {
     background: var(--notebox-info-bg);
-    border-color: var(--notebox-info-bd);
 }
 
 .success {
     background: var(--notebox-success-bg);
-    border-color: var(--notebox-success-bd);
-    color: var(--notebox-success-text);
 }
 
 .warning {
     background: var(--notebox-warning-bg);
-    border-color: var(--notebox-warning-bd);
-    color: var(--notebox-warning-text);
 }
 
 /* octicon icons =================================================== */
@@ -220,20 +276,43 @@ li.selected a {
 
 /* table styles ============================= */
 #main table {
+    font-size: 15px;
+    line-height: 1.55;
     table-layout: fixed;
     text-align: left;
     width: 100%;
 }
 
 #main thead th {
-    padding: 10px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 12px;
 }
 
 #main tbody tr {
-    border-top: 1px solid var(--color-blue-5);
+    border-top: 1px solid var(--color-border-light);
 }
 
 #main tbody td {
-    padding: 10px;
+    padding: 11px 12px;
     vertical-align: top;
+}
+
+#main td code {
+    white-space: normal;
+}
+
+/* links in code blocks sit on a dark background in both color schemes */
+#main pre a {
+    color: var(--pre-link);
+}
+
+/* Let long inline code wrap instead of overflowing narrow screens */
+@media (max-width: 749px) {
+    #main p code,
+    #main li code {
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
 }

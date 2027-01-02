@@ -5,30 +5,30 @@ layout: home
 
 <div class="D(f)--lg Jc(sb) Gp(2rem)">
     <div>
-        <h2 class="Fz(2.25rem)--md My(0) Mt(2em)--lg Mb(0)">Meet Atomizer!</h2>
+        <h2 class="Fz(2.5rem)--md Lh(1.2) My(0) Mt(2em)--lg Mb(0)">Meet Atomizer!</h2>
         <p class="Fz(1.1rem)--md">
             Atomizer generates a simple static CSS stylesheet from the Atomizer classes you define in your project or predeclared configured styles - it&#39;s up to you.
         </p>
         <p class="Fz(1.1rem)--md">Atomizer is not opinionated, brings no CSS of its own and integrates nicely with your favorite task runner.</p>
     </div>
-    <img src="/atomizer/images/atomic-demo.gif" class="Ar(174/83) W(70%)--md" alt="Atomizer demo">
+    <img src="/atomizer/images/atomic-demo.gif" class="Ar(174/83) W(70%)--md Bdrs(--radius-lg)" alt="Atomizer demo">
 </div>
 
-<h2 class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Testimonials</h2>
+<h2 class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Testimonials</h2>
 
 <div id="testimonials" class="Pos(r)">
     <ul class="Ovx(s) Ai(s) D(f)--md List(n)! Pstart(0)! Gp(2rem) H(400px)--xs Ov(h)--xs expand_H(a)">
         {% for data in site.data.quotes %}
-            <li class="Pos(r) Fxb(25%) Fxs(0) Mx(0px) Mb(20px) Mb(0px)--md P(1rem) Bdrs(5px) Bgc(--ui-box-light)">
+            <li class="Pos(r) Fxb(25%) Fxs(0) Mx(0px) Mb(20px) Mb(0px)--md P(1.25rem) Bxz(bb) Bdrs(--radius-lg) Bgc(--color-surface)">
                 <figure class="M(0px)">
                     <blockquote class="Bdstartw(0px) M(0px) P(0px) Fs(n)">
-                        <p class="Mt(0px) Fz(16px)">{{ data.quote }}</p>
+                        <p class="Mt(0px) Fz(15px)">{{ data.quote }}</p>
                     </blockquote>
                     <figcaption class="D(f) Ai(c) Gp(1rem)">
                         {% if data.companyLogo %}
                             {{ data.companyLogo }}
                         {% endif %}
-                        <p class="M(0)">
+                        <p class="M(0) Fz(15px)">
                             <a href="{{ data.link }}" class="D(b) Fw(b) C(--color-text) Td(n):h" target="_blank">
                                 {{ data.author }}
                                 <u class="StretchedBox"></u>
@@ -41,11 +41,11 @@ layout: home
         {% endfor %}
     </ul>
     <div class="D(b) D(n)--sm Pos(a) B(0px) expand_B(-40px) Py(10px) Bxs(bd) W(100%) Mx(a) Ta(c) Bgi(--gradient-1)">
-        <button id="toggleTestButton" class="Bgc(--color-blue-1) C(#fff) Bdrs(10px) Bd(n) Px(15px) Py(10px) Cur(p) Fz(14px)">Expand...</button>
+        <button id="toggleTestButton" class="Bgc(--color-button) C(--color-button-text) Bdrs(--radius-pill) Fw(600) Bd(n) Px(18px) Py(10px) Cur(p) Fz(14px)">Expand...</button>
     </div>
 </div>
 
-<h2 id="colors" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Colors</h2>
+<h2 id="colors" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Colors</h2>
 
 <div class="Row">
     <div class="Fl(start) W(60%) Fl(n)--xs W(a)--xs Fz(1.1rem)--md">
@@ -80,7 +80,7 @@ layout: home
     </div>
 </div>
 
-<h2 id="variables" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Variables</h2>
+<h2 id="variables" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Variables</h2>
 
 <div class="Row">
     <div class="Fl(start) W(60%) Fl(n)--xs W(a)--xs">
@@ -121,7 +121,7 @@ module.exports = {
     </div>
 </div>
 
-<h2 id="contextual-selectors" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Contextual selectors</h2>
+<h2 id="contextual-selectors" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Contextual selectors</h2>
 
 <div class="Row">
     <div class="Fl(start) W(60%) Fl(n)--xs W(a)--xs Fz(1.1rem)--md">
@@ -155,7 +155,7 @@ module.exports = {
     </div>
 </div>
 
-<h2 id="pseudo-classes" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Pseudo-classes</h2>
+<h2 id="pseudo-classes" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Pseudo-classes</h2>
 
 <div class="Row">
     <div class="Fl(start) W(60%) Fl(n)--xs W(a)--xs Fz(1.1rem)--md">
@@ -190,7 +190,7 @@ module.exports = {
         </div>
 </div>
 
-<h2 id="grids" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Grids</h2>
+<h2 id="grids" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Grids</h2>
 
 <div class="Row">
     <div class="Fl(start) W(60%) Fl(n)--xs W(a)--xs Fz(1.1rem)--md">
@@ -241,7 +241,7 @@ module.exports = {
     </div>
 </div>
 
-<h2 id="responsive-design-rwd" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Responsive Design</h2>
+<h2 id="responsive-design-rwd" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Responsive Design</h2>
 
 <div class="Row">
     <div class="Fl(start) W(60%) Fl(n)--xs W(a)--xs Fz(1.1rem)--md">
@@ -300,7 +300,7 @@ module.exports = {
     </div>
 </div>
 
-<h2 id="helpers" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Helpers</h2>
+<h2 id="helpers" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Helpers</h2>
 
 <div class="Row">
     <div class="Fl(start) W(60%) Fl(n)--xs W(a)--xs Fz(1.1rem)--md">
@@ -320,7 +320,7 @@ module.exports = {
     </div>
 </div>
 
-<h2 id="integrations" class="Fz(2.25rem)--md Mt(5em)--md Mb(0px)">Easily Integratable</h2>
+<h2 id="integrations" class="Fz(2.5rem)--md Lh(1.2) Mt(5em)--md Mb(0px)">Easily Integratable</h2>
 
 <div class="W(60%) W(a)--xs">
     <p class="Fz(1.1rem)--md">Atomizers can be easily integrated into some of the most popular web frameworks. Here are some of the guides you can choose from.</p>
@@ -329,7 +329,7 @@ module.exports = {
 <ul class="D(f) List(n)! Pstart(0)! Gp(.5rem) Gp(1rem)--sm Ovx(s) Mt(2rem)">
     {% for library in site.data.frameworks %}
         {% if library.type == 'framework' %}
-            <li class="Pos(r) Mx(0px) Mb(20px) Mb(0px)--md P(1rem) Bdrs(5px) Bgc(--ui-box-light) Bgc(--ui-box-dark):h Ta(c)">
+            <li class="Pos(r) Mx(0px) Mb(20px) Mb(0px)--md P(1rem) Bdrs(--radius-lg) Bgc(--color-surface) Bgc(--color-surface-hover):h Ta(c)">
                 <div class="W(60px) H(60px) Mb(10px)">{{ library.logo }}</div>
                 <a href="{{ library.link | escape }}" class="D(b) C(--color-text) Td(n):h">
                     {{ library.name }}

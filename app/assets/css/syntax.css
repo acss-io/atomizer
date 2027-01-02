@@ -4,38 +4,42 @@
 }
 
 .highlighter-rouge button {
-    background: none;
+    background: var(--pre-bg);
     border: none;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    opacity: 0.5;
+    line-height: 0;
+    padding: 6px;
     position: absolute;
-    top: 5px;
-    right: 0px;
+    top: 10px;
+    right: 10px;
     z-index: 2;
 }
 
-.highlighter-rouge button.copied,
-.highlighter-rouge button:focus,
-.highlighter-rouge button:hover {
-    opacity: 1;
+.highlighter-rouge button svg {
+    fill: var(--pre-text);
+    opacity: 0.75;
 }
 
-.highlighter-rouge button svg {
-    fill: var(--color-text);
+.highlighter-rouge button.copied svg,
+.highlighter-rouge button:focus svg,
+.highlighter-rouge button:hover svg {
+    opacity: 1;
 }
 
 .highlighter-rouge button::before {
     position: absolute;
-    background: var(--color-blue-1);
-    border-radius: 3px;
-    bottom: -30px;
-    color: #fff;
+    background: var(--color-accent);
+    border-radius: var(--radius-sm);
+    bottom: -32px;
+    color: var(--color-accent-text);
     content: 'Copied!';
     display: none;
-    font-size: 10px;
+    font-size: 11px;
+    line-height: 1;
     opacity: 0;
     padding: 8px;
-    right: -50%;
+    right: 0;
     transition: opacity 0.1s ease-in;
 }
 
@@ -50,7 +54,7 @@
 }
 
 .highlight .hll {
-    background-color: #ffffcc;
+    background-color: var(--color-brand-code-bg);
 }
 
 /* Comment */
@@ -106,7 +110,7 @@
 /* Generic.Deleted */
 .highlight .gd {
     color: var(--syntax-primary);
-    background-color: #ffdddd;
+    background-color: var(--syntax-deleted-bg);
 }
 
 /* Generic.Emph */
@@ -128,17 +132,17 @@
 /* Generic.Inserted */
 .highlight .gi {
     color: var(--syntax-primary);
-    background-color: #ddffdd;
+    background-color: var(--syntax-inserted-bg);
 }
 
 /* Generic.Output */
 .highlight .go {
-    color: #888888;
+    color: var(--syntax-secondary);
 }
 
 /* Generic.Prompt */
 .highlight .gp {
-    color: #555555;
+    color: var(--syntax-secondary);
 }
 
 /* Generic.Strong */
@@ -148,7 +152,7 @@
 
 /* Generic.Subheading */
 .highlight .gu {
-    color: #aaaaaa;
+    color: var(--syntax-secondary);
 }
 
 /* Generic.Traceback */
@@ -188,7 +192,7 @@
 
 /* Keyword.Type */
 .highlight .kt {
-    color: #445588;
+    color: var(--syntax-tertiary);
     font-weight: bold;
 }
 
@@ -209,12 +213,12 @@
 
 /* Name.Builtin */
 .highlight .nb {
-    color: #0086b3;
+    color: var(--syntax-tertiary);
 }
 
 /* Name.Class */
 .highlight .nc {
-    color: #445588;
+    color: var(--syntax-tertiary);
     font-weight: bold;
 }
 
@@ -225,13 +229,13 @@
 
 /* Name.Decorator */
 .highlight .nd {
-    color: #3c5d5d;
+    color: var(--syntax-tertiary);
     font-weight: bold;
 }
 
 /* Name.Entity */
 .highlight .ni {
-    color: #800080;
+    color: var(--syntax-tertiary);
 }
 
 /* Name.Exception */
@@ -260,7 +264,7 @@
 
 /* Name.Namespace */
 .highlight .nn {
-    color: #555555;
+    color: var(--syntax-secondary);
 }
 
 /* Name.Tag */
@@ -281,7 +285,7 @@
 
 /* Text.Whitespace */
 .highlight .w {
-    color: #bbbbbb;
+    color: var(--syntax-secondary);
 }
 
 /* Literal.Number.Float */
@@ -346,7 +350,7 @@
 
 /* Literal.String.Regex */
 .highlight .sr {
-    color: #009926;
+    color: var(--syntax-string);
 }
 
 /* Literal.String.Single */
@@ -356,7 +360,7 @@
 
 /* Literal.String.Symbol */
 .highlight .ss {
-    color: #990073;
+    color: var(--syntax-string);
 }
 
 /* Name.Builtin.Pseudo */
@@ -382,20 +386,6 @@
 /* Literal.Number.Integer.Long */
 .highlight .il {
     color: var(--syntax-number);
-}
-
-@media (prefers-color-scheme: dark) {
-    /* Generic.Deleted */
-    .highlight .gd {
-        color: var(--syntax-secondary);
-        background-color: rgba(248, 81, 73, 0.15);
-    }
-
-    /* Generic.Inserted */
-    .highlight .gi {
-        color: #dddddd;
-        background-color: rgba(46, 160, 67, 0.15);
-    }
 }
 
 .language-html + .language-html {

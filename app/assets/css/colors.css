@@ -1,23 +1,44 @@
 :root {
-    --color-bg: #fff;
-    --color-border-light: rgba(2, 128, 174, 0.3);
-    --color-code-bg: #f2f8fa;
-    --color-code-bd: #e5e7eb;
-    --color-emphasis: #000000;
-    --color-headers: #4c4c4c;
-    --color-success: #3fb950;
-    --color-text: #4c4c4c;
+    /* font stacks: only fonts that ship with the operating system, nothing to download */
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 
-    /* ui elements */
-    --ui-box-light: rgba(2, 128, 174, 0.05);
-    --ui-box-dark: rgba(2, 128, 174, 0.2);
+    /* corners */
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    /* brand: header, splash and REPL toolbar, same in both color schemes */
+    --color-brand: #06303f;
+    --color-brand-mark: #67cdec;
+    --color-brand-muted: #c8dfe7;
+    --color-brand-code-bg: #0d4357;
+    --color-brand-code-text: #8fe0f7;
+    --color-brand-border: #6d9aaa;
+    --color-accent: #ffa62b;
+    --color-accent-text: #2b1800;
+
+    --color-bg: #fff;
+    --color-border-light: #d9e5ea;
+    --color-button: #06303f;
+    --color-button-text: #fff;
+    --color-code-bg: #e8f3f7;
+    --color-code-bd: #d9e5ea;
+    --color-code-text: #065370;
+    --color-emphasis: #06303f;
+    --color-headers: #06303f;
+    --color-link: #00709b;
+    --color-muted: #54666f;
+    --color-success: #3fb950;
+    --color-surface: #f1f7f9;
+    --color-surface-hover: #dcedf3;
+    --color-text: #374850;
 
     /* gradients */
     --gradient-1: linear-gradient(to top, #fff, rgb(255 255 255/0));
 
     /* shadows */
-    --shadow-1: 0 2px 3px rgba(0, 0, 0, 0.2);
-    --shadow-2: 0 1px 0 rgba(0, 0, 0, 0.8);
+    --shadow-1: 0 8px 24px rgba(6, 48, 63, 0.18);
 
     /* blue scale */
     --color-blue-1: #0280ae;
@@ -27,60 +48,61 @@
     --color-blue-5: #0280ae4d; /* #0280ae.3 */
 
     /* notebox */
-    --notebox-important-bd: #ff0061;
-    --notebox-important-bg: #ffddea;
-    --notebox-info-bd: #1d5cab;
-    --notebox-info-bg: #d0e8fd;
-    --notebox-success-bd: #5ed500;
-    --notebox-success-bg: #e0f9c5;
-    --notebox-success-text: #4c4c4c;
-    --notebox-warning-bd: #ff8b00;
-    --notebox-warning-bg: #ffe8be;
-    --notebox-warning-text: #4c4c4c;
+    --notebox-important-bg: #fdebee;
+    --notebox-info-bg: #e3f3f9;
+    --notebox-success-bg: #e7f6ea;
+    --notebox-warning-bg: #fff2da;
+
+    /* code blocks are dark in both color schemes */
+    --pre-bg: #0a2530;
+    --pre-text: #d5e5ec;
+    --pre-link: #8fe0f7;
 
     /* syntax */
-    --syntax-comment: #999988;
-    --syntax-error: #aa0000;
-    --syntax-number: #009999;
-    --syntax-primary: #000000;
-    --syntax-secondary: #999999;
-    --syntax-string: #d01040;
-    --syntax-tag: #000080;
-    --syntax-tertiary: #990000;
-    --syntax-variable: #008080;
+    --syntax-comment: #8fa9b4;
+    --syntax-deleted-bg: #5c2430;
+    --syntax-error: #ff9c9c;
+    --syntax-inserted-bg: #12503f;
+    --syntax-number: #ffc069;
+    --syntax-primary: #ffffff;
+    --syntax-secondary: #8fa9b4;
+    --syntax-string: #ffc069;
+    --syntax-tag: #6fd3f2;
+    --syntax-tertiary: #6fd3f2;
+    --syntax-variable: #b9d8e4;
 }
 
 /* OS level */
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-bg: #101518;
-        --color-border-light: #292e34;
-        --color-code-bg: #0d1117;
-        --color-code-bd: #292e34;
+        --color-bg: #071a22;
+        --color-border-light: #173642;
+        --color-button: #6fd3f2;
+        --color-button-text: #06303f;
+        --color-code-bg: #0f303d;
+        --color-code-bd: #173642;
+        --color-code-text: #9be3f8;
         --color-emphasis: #ffffff;
         --color-headers: #ffffff;
-        --color-text: #b0b9c1;
+        --color-link: #6fd3f2;
+        --color-muted: #8fa9b4;
+        --color-surface: #0c2934;
+        --color-surface-hover: #123b4a;
+        --color-text: #b7cad2;
 
         /* gradients */
-        --gradient-1: linear-gradient(to top, #101518, rgb(16 21 24/0));
+        --gradient-1: linear-gradient(to top, #071a22, rgb(7 26 34/0));
+
+        /* shadows */
+        --shadow-1: 0 8px 24px rgba(0, 0, 0, 0.5);
 
         /* notebox */
-        --notebox-important-bd: #ff0061;
-        --notebox-important-bg: #830020;
-        --notebox-info-bd: #1d5cab;
-        --notebox-info-bg: #00315c;
-        --notebox-success-bd: #5ed500;
-        --notebox-success-bg: #e0f9c5;
-        --notebox-success-text: #101518;
-        --notebox-warning-bd: #ff8b00;
-        --notebox-warning-bg: #ffd383;
-        --notebox-warning-text: #101518;
+        --notebox-important-bg: #47202a;
+        --notebox-info-bg: #0b3646;
+        --notebox-success-bg: #12402f;
+        --notebox-warning-bg: #45320f;
 
-        /* syntax */
-        --syntax-primary: #7e834c;
-        --syntax-string: #a5d6ff;
-        --syntax-tag: #7ee787;
-        --syntax-tertiary: #b0b9c1;
-        --syntax-variable: #79c0ff;
+        /* code blocks */
+        --pre-bg: #0c2934;
     }
 }
