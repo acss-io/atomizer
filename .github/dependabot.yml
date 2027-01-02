@@ -12,6 +12,9 @@ updates:
             update-types: ['version-update:semver-major']
           - dependency-name: commander
             update-types: ['version-update:semver-major']
+          # cssnano 8 and later don't support Node 20 either
+          - dependency-name: cssnano
+            update-types: ['version-update:semver-major']
           # typescript-eslint and ts-jest don't support TypeScript 7 yet
           - dependency-name: typescript
             update-types: ['version-update:semver-major']
