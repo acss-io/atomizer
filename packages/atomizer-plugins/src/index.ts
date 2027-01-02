@@ -1,7 +1,6 @@
 import Atomizer from 'atomizer';
 import { createUnplugin } from 'unplugin';
 import type { Options } from './types';
-import type { EmittedAsset } from 'rollup';
 import type { ViteDevServer } from 'vite';
 import { outputFile } from 'fs-extra';
 import { debounce } from 'lodash-es';
@@ -108,7 +107,7 @@ export const unplugin = createUnplugin<Options>((options) => {
 
     // Emits the css as an asset of the bundle, once every module has been
     // transformed (Vite and Rollup with `asset`)
-    function generateBundle(this: { emitFile: (file: EmittedAsset) => string }) {
+    function generateBundle(this: { emitFile: (file: { type: 'asset'; fileName: string; source: string }) => string }) {
         this.emitFile({ type: 'asset', fileName: asset, source: getCss() });
     }
 
