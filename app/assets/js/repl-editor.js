@@ -4,54 +4,45 @@ import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirro
 import { HighlightStyle, indentUnit, syntaxHighlighting } from '@codemirror/language';
 import { tags as t } from '@lezer/highlight';
 
-/*
-  Material Darker theme, ported from the CodeMirror 5 theme the REPL used.
-  Name:       material
-  Author:     Mattia Astorino (http://github.com/equinusocio)
-  Website:    https://material-theme.site/
-*/
-const materialDarker = EditorView.theme(
+// Uses the same custom properties as the site's code blocks, see app/assets/css/colors.css
+const siteTheme = EditorView.theme(
     {
         '&': {
-            backgroundColor: '#212121',
-            color: '#eeffff',
+            backgroundColor: 'var(--pre-bg)',
+            color: 'var(--pre-text)',
             height: '100%',
             fontSize: '14px',
         },
         '.cm-scroller': {
-            fontFamily: "'mono', Consolas, monospace",
+            fontFamily: 'var(--font-mono)',
+            fontVariantLigatures: 'none',
             lineHeight: '1.5',
             overflow: 'auto',
         },
-        '.cm-content': { caretColor: '#ffcc00' },
-        '.cm-cursor, .cm-dropCursor': { borderLeftColor: '#ffcc00' },
+        '.cm-content': { caretColor: 'var(--color-accent)' },
+        '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--color-accent)' },
         '&.cm-focused': { outline: 'none' },
         '.cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': {
-            backgroundColor: 'rgba(128, 203, 196, 0.2)',
+            backgroundColor: 'rgba(103, 205, 236, 0.25)',
         },
         '.cm-gutters': {
-            backgroundColor: '#212121',
-            color: '#545454',
+            backgroundColor: 'var(--pre-bg)',
+            color: 'var(--syntax-comment)',
             border: 'none',
         },
     },
     { dark: true }
 );
 
-const materialDarkerHighlight = HighlightStyle.define([
-    { tag: t.keyword, color: '#c792ea' },
-    { tag: t.operator, color: '#89ddff' },
-    { tag: [t.string, t.special(t.string)], color: '#c3e88d' },
-    { tag: t.comment, color: '#545454' },
-    { tag: t.number, color: '#ff5370' },
-    { tag: [t.atom, t.bool, t.null], color: '#f78c6c' },
-    { tag: t.tagName, color: '#ff5370' },
-    { tag: [t.attributeName, t.propertyName], color: '#c792ea' },
-    { tag: [t.className, t.typeName], color: '#decb6b' },
-    { tag: t.variableName, color: '#f07178' },
-    { tag: t.definition(t.variableName), color: '#82aaff' },
-    { tag: [t.meta, t.standard(t.variableName)], color: '#ffcb6b' },
-    { tag: t.invalid, color: '#ffffff', backgroundColor: '#ff5370' },
+const siteHighlight = HighlightStyle.define([
+    { tag: [t.keyword, t.operator], color: 'var(--syntax-primary)' },
+    { tag: [t.string, t.special(t.string)], color: 'var(--syntax-string)' },
+    { tag: t.comment, color: 'var(--syntax-comment)' },
+    { tag: [t.number, t.atom, t.bool, t.null], color: 'var(--syntax-number)' },
+    { tag: [t.tagName, t.className, t.typeName], color: 'var(--syntax-tag)' },
+    { tag: [t.attributeName, t.propertyName, t.variableName], color: 'var(--syntax-variable)' },
+    { tag: t.meta, color: 'var(--syntax-secondary)' },
+    { tag: t.invalid, color: 'var(--syntax-error)' },
 ]);
 
 /**
@@ -74,8 +65,8 @@ export function createEditor(textarea, options) {
         indentUnit.of('    '),
         EditorState.tabSize.of(4),
         EditorView.lineWrapping,
-        materialDarker,
-        syntaxHighlighting(materialDarkerHighlight),
+        siteTheme,
+        syntaxHighlighting(siteHighlight),
         options.language,
     ];
     if (options.lineNumbers) {

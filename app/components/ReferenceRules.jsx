@@ -78,7 +78,7 @@ const ReferenceRules = ({ query }) => {
                 rawDeclarationBlock.push(`${property}: ${propertyStyle}`);
                 styledDeclarationBlock.push(
                     <div key={propertyStyle}>
-                        {property}: <span className="C(#07f)">{propertyStyle}</span>
+                        {property}: <span className="C(--color-link)">{propertyStyle}</span>
                     </div>
                 );
             }
@@ -153,7 +153,7 @@ const ReferenceRules = ({ query }) => {
                         showRecipeBlock = true;
                     }
                     let termClasses = 'Pend(10px) Fl(start) Cl(start)';
-                    let defClasses = 'Fl(start) M(0) P(0) C(#f2438c)';
+                    let defClasses = 'Fl(start) M(0) P(0) C(--color-link)';
                     if (!showRuleset) {
                         termClasses += ' D(n)';
                         defClasses += ' D(n)';
@@ -211,7 +211,7 @@ const ReferenceRules = ({ query }) => {
                     </h3>
                     {moreLink}
                 </header>
-                <dl className="M(0) Mstart(20px) P(10px) Pt(0) Ff(m)">{classDefinitions}</dl>
+                <dl className="M(0) Mstart(20px) P(10px) Pt(0) Fz(14px) Ff(--font-mono)">{classDefinitions}</dl>
             </div>
         );
     }, this);

@@ -5,7 +5,7 @@ section: reference
 title: Reference
 ---
 
-<h1 class="Fz(24px) Fz(30px)--sm Mb(20px)--xs">Reference</h1>
+<h1 class="Fz(32px) Fz(40px)--sm Lh(1.15) Mb(0.5em)">Reference</h1>
 
 Use this page to search for [Atomizer](#atomizer-classes) and [Helper](#helper-classes) classes.
 

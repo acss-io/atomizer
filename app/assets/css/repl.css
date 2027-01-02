@@ -9,7 +9,7 @@
     background: none;
     border: 0;
     color: #2a2734;
-    font-family: 'mono', Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 16px;
     line-height: 1.5;
     resize: none;
