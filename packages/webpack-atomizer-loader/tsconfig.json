@@ -2,9 +2,14 @@
     "compileOnSave": true,
     "compilerOptions": {
         "esModuleInterop": true,
-        "moduleResolution": "node",
+        "ignoreDeprecations": "6.0",
+        "module": "commonjs",
+        "moduleResolution": "bundler",
         "outDir": "./dist",
+        "rootDir": "./lib",
+        "strict": false,
         "lib": ["esnext"],
+        "types": ["node"],
         "target": "es5",
         "skipLibCheck": true
     },

@@ -5,9 +5,10 @@
         "incremental": true,
         "jsx": "react",
         "module": "es2020",
-        "moduleResolution": "Node",
+        "moduleResolution": "bundler",
         "resolveJsonModule": true,
         "skipLibCheck": true,
+        "strict": false,
         "target": "ES2020",
         "declaration": true
     },
